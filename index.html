@@ -6165,7 +6165,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
       <span class="home-portal-copy"><span class="home-portal-title">אטלס הצורות</span><small>גאומטריות ומקורות</small></span>
       <span class="home-portal-arrow" aria-hidden="true">←</span>
     </button>
-    <button type="button" class="home-portal-link home-portal-tool home-portal-tool-wide" id="btnQuickOpenFree" data-home-view="free">
+    <button type="button" class="home-portal-link home-portal-tool home-portal-tool-wide" id="btnQuickOpenFree" data-cinematic-film="true" aria-label="פתח חזון — חוויה חזותית קבלית בת עשר דקות">
       <span class="home-sacred-mandala" aria-hidden="true">
 <svg viewBox="0 0 240 240" focusable="false" aria-hidden="true">
  <defs>
@@ -6197,7 +6197,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
  <circle cx="120" cy="120" r="3" fill="#fff9e9" opacity=".86"/>
 </svg></span>
       <span class="home-portal-glyph semantic-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8"/><path d="M24 3v8M24 37v8M3 24h8M37 24h8"/><path d="m24 19 3 5-3 5-3-5 3-5Z"/></svg></span>
-      <span class="home-portal-copy"><span class="home-portal-title">מרחב פתוח</span><small>הרכבת התבוננות אישית</small></span>
+      <span class="home-portal-copy"><span class="home-portal-title">חזון</span><small>חוויה חזותית קבלית · כ־10 דקות</small></span>
       <span class="home-portal-arrow" aria-hidden="true">←</span>
     </button>
   </div>
@@ -6236,6 +6236,15 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
 
     <!-- TAB 2: PRAYER -->
     <section class="view-panel" id="view-prayer">
+      <div class="prayer-beginner-route" id="prayerBeginnerRoute">
+        <div class="prayer-beginner-heading"><span class="prayer-beginner-mark">✧</span><div><strong>מתחילים כאן</strong><p>דרך קצרה וברורה לעבוד עם תפילה ולימוד</p></div></div>
+        <div class="prayer-beginner-steps">
+          <div><b>01 · בחר</b><span>מזמור יומי או תפילה אחת.</span></div>
+          <div><b>02 · קרא</b><span>לאט, עם הקשבה למילים ולניקוד.</span></div>
+          <div><b>03 · יישם</b><span>קח רעיון אחד למעשה קטן היום.</span></div>
+        </div>
+        <button type="button" id="btnBeginPrayerPath">התחל בתפילה</button>
+      </div>
       <div class="card ana-prayer-card">
         <div class="section-head ana-heading">
           <div>
@@ -7290,6 +7299,17 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
       <strong id="stageVisionWord"></strong>
       <p id="stageVisionDescription"></p>
     </section>
+    <section class="guided-film-hud" id="guidedFilmHud" hidden aria-label="מסע מודרך בן עשר דקות" aria-live="polite">
+      <div class="guided-film-top"><strong id="guidedFilmTitle">מסע אותיות ואור</strong><span id="guidedFilmClock">00:00 / 10:00</span></div>
+      <p id="guidedFilmPrompt">הנח למבט לנוח במרכז האור.</p><small class="guided-film-breath-note">גובה הצליל נשאר קבוע; העוצמה עולה בשאיפה ונרגעת בנשיפה. זהו קצב מונחה, לא מדידה של הנשימה בפועל.</small>
+      <div class="guided-film-progress"><i id="guidedFilmProgress"></i></div>
+      <div class="guided-film-actions">
+        <label><input type="checkbox" id="guidedFilmNarration" checked> קריינות בעברית</label>
+        <button type="button" id="btnGuidedFilmPause">השהה</button>
+        <button type="button" id="btnGuidedFilmRestart">התחל מחדש</button>
+      </div>
+      <small id="guidedFilmSource">פתיחה · התבוננות מודרכת</small>
+    </section>
 
     <!-- Compact scale: carrier and binaural beat share one simple selector. -->
     <aside class="stage-frequency-rail" id="stageFrequencyRail" aria-label="בחירת גובה צליל או הפרש בינאורלי">
@@ -7366,6 +7386,11 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
           <span class="breath-stats"><b id="breathBpm">קצב רך</b><i>·</i><b id="breathCycles">0</b></span>
         </div>
       </button>
+      <div class="breath-coupled-readout" id="breathCoupledReadout" hidden aria-live="polite">
+        <div><span>עוצמת הצליל</span><b id="breathCoupledValue">0%</b></div>
+        <i class="breath-coupled-track"><em id="breathCoupledFill"></em></i>
+      </div>
+      <button type="button" id="btnBreathCouplingToggle" class="breath-coupling-toggle" aria-pressed="false" aria-label="הפעל צימוד בין מד הנשימה לעוצמת הצליל" title="הפעל או כבה שינוי עוצמת הצליל לפי מד הנשימה">♫ ללא פעימה</button>
       <div class="breath-pattern-menu" id="breathPatternMenu" hidden>
         <div class="breath-menu-title">תבנית נשימה</div>
         <div class="breath-menu-note">הנחיה עדינה בלבד: אין לאלץ שאיפה, נשיפה או עצירות. אם יש אי־נוחות, חזור לנשימה טבעית.</div>
@@ -7391,7 +7416,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
       </div>
       <div class="stage-view-switch" role="tablist" aria-label="תצוגת המסע">
         <button type="button" id="btnGeometryView" class="active" role="tab" aria-selected="true">צורה</button>
-        <button type="button" id="btnGuidedVision" role="tab" aria-selected="false" aria-pressed="false">חזון</button>
+        <button type="button" id="btnGuidedVision" role="tab" aria-selected="false" aria-pressed="false" aria-label="מצב חזון — גאומטריה ונשימה">חזון</button>
       </div>
       <div class="stage-top-actions">
         <button type="button" class="stage-chip-btn stage-frequency-toggle" id="btnStageFrequencyToggle" aria-pressed="true" aria-controls="stageFrequencyRail" aria-label="הסתרת סרגל התדרים" title="הסתרת סרגל התדרים">Hz</button>
@@ -7411,7 +7436,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
 
     <section class="stage-voice-menu" id="stageVoiceMenu" hidden aria-label="קריינות והוראות">
       <div class="stage-voice-menu-head"><strong>קריינות והנחיה</strong><span>בחר מה לשמוע</span></div>
-      <div class="stage-voice-status" id="stageVoiceStatus" aria-live="polite">בודק קול עברי…</div>
+      <div class="stage-voice-status" id="stageVoiceStatus" aria-live="polite">בודק קול עברי…</div><small class="stage-voice-device-note">המערכת תעדיף קול עברי בעל מאפיינים גבריים אם הוא מותקן. קול חזן, הטעמה וניגון מדויקים תלויים בקול המכשיר ואינם מובטחים.</small>
       <div class="stage-voice-actions">
         <button type="button" id="btnSpeakStageVerse">♫ הקראת הפסוק</button>
         <button type="button" id="btnSpeakStagePrompt">◉ הקראת ההנחיה</button>
@@ -8159,6 +8184,20 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
     renewal: { title:'התחלה חדשה', midah:'מלכות', geom:'sapphire_firmament', letters:'מַלְכוּת', verse:'הִנְנִי עֹשֶׂה חֲדָשָׁה עַתָּה תִצְמָח הֲלוֹא תֵדָעוּהָ', ref:'ישעיהו מ״ג:י״ט', reflection:'איזה שינוי קטן ייצור התחלה אפשרית, בלי להעמיס על עצמך ציפייה גדולה מדי?', action:'להתחיל היום פעולה קצרה אחת שמקדמת שינוי.' }
   };
 
+  // Ten-minute guided visual journey. The text is source-aware; the geometry is a modern teaching visualization.
+  const GUIDED_FILM_SCENES = [
+    { title:'השקט שלפני הצורה', geom:'ein_sof_spiral', letters:'', ref:'פתיחה · התבוננות מודרכת', verse:'הנח למבט לנוח במרכז האור.', prompt:'שב בנוחות. שחרר מעט את הלסת והכתפיים. אין צורך להגיע למצב מיוחד; רק להתייצב לרגע.', narration:'ברוך הבא למסע של עשר דקות. שב בנוחות, הנח למבט לנוח במרכז האור, ואפשר לנשימה להישאר רכה וטבעית.', intent:'נוכחות שקטה · המחשה חזותית עכשווית', focus:'שקט' },
+    { title:'ל״ב נתיבות החכמה', geom:'sefer_yetzirah_paths', letters:'ל״ב', ref:'ספר יצירה א׳:א׳–ב׳', verse:'בִּשְׁלֹשִׁים וּשְׁתַּיִם נְתִיבוֹת פְּלִיאוֹת חָכְמָה.', prompt:'עקוב בעיניים אחר המבנה כולו. בספר יצירה מופיעים ל״ב נתיבות: עשר ספירות בלימה וכ״ב אותיות יסוד. התבונן ביחסים, בלי לנסות לפתור הכול בבת אחת.', narration:'ספר יצירה פותח בשלושים ושתיים נתיבות פלאיות חכמה. הוא מפרט עשר ספירות בלימה ועשרים ושתיים אותיות יסוד. התבונן במבנה כדרך ללמוד סדר וקשר, לא כמפה מדעית של המוח.', intent:'עשר ספירות וכ״ב אותיות · ההמחשה הגאומטרית אינה ציור עתיק', focus:'ל״ב נתיבות' },
+    { title:'שלוש האמות · אמ״ש', geom:'three_mothers', letters:'א מ ש', ref:'ספר יצירה ג׳:א׳–ג׳', verse:'שָׁלֹשׁ אִמּוֹת אָמ״שׁ.', prompt:'התבונן בשלושת הצירים הנפגשים. במסורת ספר יצירה אותיות אמ״ש נקשרות לאוויר, מים ואש. קרא את האותיות אחת־אחת והבחן בין לשון המקור לבין צבעי ההמחשה.', narration:'שלוש האמות הן אלף, מם ושין. במסורת ספר יצירה הן קשורות לאוויר, למים ולאש. אין צורך לייחס להן תדר מוחי; כאן הן עוגן ללימוד, לקול ולדמיון.', intent:'אמ״ש · ספר יצירה ג׳', focus:'א מ ש' },
+    { title:'שבע הכפולות', geom:'seven_doubles', letters:'ב ג ד כ פ ר ת', ref:'ספר יצירה ד׳:א׳', verse:'שֶׁבַע כְּפוּלוֹת בְּגַ״ד כְּפָרְתּ.', prompt:'הבט בשבעת המוקדים. אמור בלב את שמות האותיות בקצב נוח. התמקד בדיוק ובסבלנות, לא במהירות.', narration:'ספר יצירה מונה שבע אותיות כפולות: בית, גימל, דלת, כף, פה, ריש ותו. במסורות הנוסח והניקוד יש הבדלים; כאן נשמרת החלוקה הבסיסית של שבע הכפולות.', intent:'שבע כפולות · אין כאן ייחוס רפואי או אסטרולוגי', focus:'שבע' },
+    { title:'שתים־עשרה הפשוטות', geom:'twelve_boundary_star', letters:'ה ו ז ח ט י ל נ ס ע צ ק', ref:'ספר יצירה ה׳:א׳', verse:'שְׁתֵּים עֶשְׂרֵה פְּשׁוּטוֹת.', prompt:'עקוב אחר המעגל בהיקף. בחר אות אחת שנראית לך ברורה, ושוב אל המרכז. השאר את שאר האותיות במנוחה.', narration:'ספר יצירה משלים את מניין כ״ב אותיות היסוד בשתים־עשרה אותיות פשוטות. ההמחשה מציבה אותן במעגל כדי להקל על ההתבוננות; היא אינה טוענת שכל סידור מסורתי משתמש באותו ציור.', intent:'י״ב פשוטות · המעגל הוא כלי לימודי', focus:'שתים־עשרה' },
+    { title:'חמשת מוצאות הפה', geom:'celestial_alphabet_22', letters:'אחה״ע · גיכ״ק · דטלנ״ת · זסשר״ץ · בומ״ף', ref:'ספר יצירה ב׳:ג׳', verse:'קְבוּעוֹת בַּפֶּה בַּחֲמִשָּׁה מְקוֹמוֹת.', prompt:'שים לב למעבר מן האות אל ההגייה: גרון, חיך, לשון, שיניים ושפתיים. אפשר לומר בלחש אות אחת מכל קבוצה, בלי מאמץ קולי.', narration:'ספר יצירה מתאר חמש קבוצות של מוצאות הפה: גרון, חיך, לשון, שיניים ושפתיים. זהו תרגול של הקשבה להגייה ולמקום החיתוך, לא תרגיל נשימתי מחייב.', intent:'חמשת מוצאות הפה · ספר יצירה ב׳:ג׳', focus:'קול ודיבור' },
+    { title:'גלגל רל״א השערים', geom:'gates_231_wheel', letters:'רל״א', ref:'ספר יצירה ב׳:ד׳–ה׳', verse:'קְבוּעוֹת בַּגַּלְגַּל בְּרל״א שְׁעָרִים.', prompt:'עקוב אחר הקשרים בין האותיות. הטקסט מתאר גלגל של 231 שערים ואת תנועתו פנים ואחור. בחר צמד אותיות אחד ודמיין את המעבר ביניהן.', narration:'בפרק ב׳ ספר יצירה מתאר את כ״ב האותיות כקבועות בגלגל ברל״א שערים, ואת הגלגל כחוזר פנים ואחור. כאן מוצגים קשרים חזותיים נבחרים כדי להקל על הקריאה.', intent:'רל״א שערים · צירופים במסורת ספר יצירה', focus:'צירוף' },
+    { title:'ששת הקצוות', geom:'six_extremities', letters:'מעלה · מטה · מזרח · מערב · צפון · דרום', ref:'ספר יצירה א׳:ה׳–ו׳', verse:'שֵׁשׁ קְצָווֹת לְשֵׁשֶׁת הַצְּדָדִים.', prompt:'הרחב את תשומת הלב אל המרחב: מעלה ומטה, ימין ושמאל, קדימה ואחור. חזור אל המרכז והרגש את התמיכה של הגוף.', narration:'ספר יצירה מתאר שישה קצוות ומרכז. בתרגול הזה הכיוונים משמשים עוגן להתמצאות ולתשומת לב במרחב.', intent:'שישה כיוונים ומרכז · ספר יצירה א׳', focus:'מרחב' },
+    { title:'עשר ספירות בלימה', geom:'tree_life_10_22', letters:'עשר', ref:'ספר יצירה א׳:ב׳, א׳:ד׳–ז׳', verse:'עֶשֶׂר סְפִירוֹת בְּלִימָה.', prompt:'התבונן בקשרים שבין הנקודות. התרשים הוא עיבוד לימודי של רעיון הספירות במסורות מאוחרות; אל תבלבל בינו לבין ציור מפורש בספר יצירה.', narration:'ספר יצירה מונה עשר ספירות בלימה. תרשים עץ החיים המוכר התפתח במסורות קבליות מאוחרות; כאן הוא משמש כלי לימודי לסדר וליחסים, ולא שחזור של איור עתיק.', intent:'ספירות · הבחנה בין מקור לבין תרשים מאוחר', focus:'עשר ספירות' },
+    { title:'אור חוזר · כוונה למעשה', geom:'emanation_spiral', letters:'כוונה', ref:'סיום · תרגול אישי', verse:'וְהַמַּעֲשֶׂה הוּא הַמִּבְחָן שֶׁל הַכַּוָּנָה.', prompt:'בחר פעולה קטנה אחת שתעשה היום מתוך בהירות, חסד או אמת. קח נשימה טבעית, פקח את המבט וחזור בהדרגה לסביבה.', narration:'המסע מסתיים במעשה. בחר פעולה אחת קטנה שתוכל לקיים היום. אין צורך לרדוף אחרי חוויה חריגה; תן ללימוד להאיר בחירה פשוטה וממשית.', intent:'סיום · כוונה, בחירה ומעשה', focus:'אור למעשה' }
+  ];
+
   // פרופילי שמע קומפוזיטוריים. התדרים הם בחירות של גובה צליל והפרש פעימה,
   // לא תדרי ריפוי או מדד מוכח לשינוי תודעה. בכל פרופיל צמד הבינאורל נשאר מתחת ל־1,000 Hz.
   const SONIC_PRESETS = {
@@ -8446,6 +8485,25 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
     showOrbitLetters: false,
     guidanceMode: 'guide',
     guidedVisionEnabled: false,
+    guidedFilmRunning: false,
+    guidedFilmCompleted: false,
+    guidedFilmElapsedMs: 0,
+    guidedFilmLastTick: 0,
+    guidedFilmSceneIndex: -1,
+    guidedFilmNarration: false,
+    breathCouplingEnabled: false,
+    breathVisionPreviousRails: null,
+    cinematicFilmOpen: false,
+    cinematicFilmRunning: false,
+    cinematicFilmElapsedMs: 0,
+    cinematicFilmLastTick: 0,
+    cinematicFilmLastRender: 0,
+    cinematicFilmSceneIndex: -1,
+    cinematicFilmActiveCanvas: 0,
+    cinematicFilmNeedsRender: true,
+    cinematicAudioEnabled: false,
+    cinematicAudioVolume: 18,
+    cinematicPreviousAppAudioOn: false,
     stageView: 'geometry',
     lastGuidedSceneRender: 0,
     frequencyRailVisible: true,
@@ -8756,10 +8814,12 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
     setBreathEnvelope(level = 1, timerActive = false) {
       if (!this.ctx || !this.breathGain || this.ctx.state === 'closed') return;
       const safeLevel = Math.max(0, Math.min(1, Number(level) || 0));
-      const target = timerActive ? 0.52 + 0.48 * safeLevel : 1;
+      const target = timerActive ? 0.20 + 0.80 * safeLevel : 1;
       const now = this.ctx.currentTime;
-      this.breathGain.gain.cancelScheduledValues(now);
-      this.breathGain.gain.setTargetAtTime(target, now, 0.16);
+      const gain = this.breathGain.gain;
+      if (typeof gain.cancelAndHoldAtTime === 'function') gain.cancelAndHoldAtTime(now);
+      else gain.cancelScheduledValues(now);
+      gain.setTargetAtTime(target, now, 0.22);
     },
 
     setVolumes(dronePct, binPct, padPct) {
@@ -8844,15 +8904,21 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
      4. GRACEFUL HEBREW SPEECH (NEVER SHOWS UGLY ERRORS)
      ========================================================================== */
   let activeHebrewUtterance = null;
-  const speechRuntime = { voices: [], hebrewVoice: null };
+  const speechRuntime = { voices: [], hebrewVoice: null, likelyMale: false };
 
   function refreshSpeechVoices() {
     if (!('speechSynthesis' in window)) return;
     try {
       speechRuntime.voices = window.speechSynthesis.getVoices() || [];
-      speechRuntime.hebrewVoice = speechRuntime.voices.find(v => /^he(?:-|$)/i.test(v.lang || '')) || null;
+      const hebrew = speechRuntime.voices.filter(v => /^he(?:-|$)/i.test(v.lang || ''));
+      const maleHint = /(male|masculine|david|daniel|ilan|yaron|oren|amir|haim|avi|moshe|יוסף|דוד|אילן|ירון|אורן|אמיר|חיים)/i;
+      const maleVoice = hebrew.find(v => maleHint.test(v.name || ''));
+      speechRuntime.hebrewVoice = maleVoice || hebrew.find(v => /enhanced|premium|natural/i.test(v.name || '')) || hebrew[0] || null;
+      speechRuntime.likelyMale = Boolean(maleVoice);
       const status = $('stageVoiceStatus');
-      if (status) status.textContent = speechRuntime.hebrewVoice ? `קול עברי זמין · ${speechRuntime.hebrewVoice.name}` : 'קול מערכת עברי · לפי זמינות המכשיר';
+      if (status) status.textContent = speechRuntime.hebrewVoice
+        ? `${speechRuntime.likelyMale ? 'קול עברי בעל מאפיינים גבריים זמין' : 'קול עברי זמין · מגדר הקול אינו מזוהה'} · ${speechRuntime.hebrewVoice.name}`
+        : 'לא נמצא קול עברי מותקן · ההקראה תלויה בקולות המכשיר';
     } catch (_) {}
   }
 
@@ -8894,8 +8960,8 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
       const utt = new SpeechSynthesisUtterance(clean);
       utt.lang = 'he-IL';
       utt.voice = speechRuntime.hebrewVoice || null;
-      utt.rate = Math.max(0.65, Math.min(1.2, Number(state.speechRate) || 0.86));
-      utt.pitch = 0.98;
+      utt.rate = Math.max(0.62, Math.min(1.15, Number(state.speechRate) || 0.80));
+      utt.pitch = speechRuntime.likelyMale ? 0.82 : 0.94;
       utt.volume = 1;
       activeHebrewUtterance = utt;
       const status = $('stageVoiceStatus');
@@ -12068,7 +12134,20 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
       el.setAttribute('aria-hidden', String(!active));
     });
     if (viewName === 'paths') {
-      requestAnimationFrame(() => { updatePilgrimRouteGeometry(); requestAnimationFrame(updatePilgrimRouteGeometry); });
+      // The journey map starts inside a hidden panel. Defer canvas painting until
+      // its medallions have real dimensions; otherwise a zero-sized canvas can
+      // be mistakenly cached as rendered and remain visibly blank.
+      requestAnimationFrame(() => {
+        const map = $('pilgrimJourneyMap');
+        map?.querySelectorAll('.journey-medallion-canvas').forEach((canvas, index) => {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width >= 12 && rect.height >= 12 && canvas.dataset.rendered !== 'true') {
+            canvas.dataset.rendered = renderJourneyMedallion(canvas, canvas.dataset.journeyGeom, canvas.dataset.journeyId, index) ? 'true' : 'false';
+          }
+        });
+        updatePilgrimRouteGeometry();
+        requestAnimationFrame(updatePilgrimRouteGeometry);
+      });
     }
     document.querySelectorAll('.dock-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.dockKey === state.activeDockKey);
@@ -12079,6 +12158,68 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     scheduleMainLoop();
+  }
+
+  function renderJourneyMedallion(canvas, geomType, journeyId, index) {
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 12 || rect.height < 12) return false;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(rect.width * dpr), h = Math.round(rect.height * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return false;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const W = rect.width, H = rect.height, cx = W/2, cy = H/2, r = Math.min(W,H)*.40;
+    const p = getJourneyPalette(journeyId || 'merkavah') || {};
+    const primary = p.primary || '#9be7ff', secondary = p.secondary || '#e5d7ff';
+    ctx.clearRect(0,0,W,H);
+    const glow = ctx.createRadialGradient(cx,cy,1,cx,cy,r*1.25);
+    glow.addColorStop(0,'rgba(224,249,255,.18)'); glow.addColorStop(.52,'rgba(128,211,255,.075)'); glow.addColorStop(1,'rgba(6,20,42,0)');
+    ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+    function strokePath(points,color=primary,width=1.2,close=false,alpha=.94){
+      ctx.save();ctx.beginPath();points.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));if(close)ctx.closePath();
+      ctx.strokeStyle=color;ctx.lineWidth=width;ctx.globalAlpha=alpha;ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor=color;ctx.shadowBlur=3;ctx.stroke();ctx.restore();
+    }
+    function ring(radius,color=secondary,width=.85,alpha=.72){ctx.save();ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.globalAlpha=alpha;ctx.stroke();ctx.restore();}
+    function poly(n,rad,rot=-Math.PI/2,color=primary,width=1.2,alpha=.9){strokePath(Array.from({length:n},(_,i)=>[cx+Math.cos(rot+i*Math.PI*2/n)*rad,cy+Math.sin(rot+i*Math.PI*2/n)*rad]),color,width,true,alpha);}
+    function dot(x,y,color=secondary,rad=1.2){ctx.save();ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=4;ctx.fill();ctx.restore();}
+    const g=String(geomType||'');
+    ring(r,primary,.85,.88); ring(r*.76,secondary,.55,.55);
+    if (/storm|fire|cloud/i.test(g)) {
+      strokePath([[cx-r*.55,cy+r*.08],[cx-r*.36,cy-r*.12],[cx-r*.16,cy-r*.08],[cx,cy-r*.34],[cx+r*.18,cy-r*.10],[cx+r*.42,cy-r*.13],[cx+r*.57,cy+r*.10]],secondary,1.0,false,.75);
+      strokePath([[cx,cy+r*.52],[cx-r*.19,cy+r*.12],[cx-r*.08,cy-r*.06],[cx,cy-r*.42],[cx+r*.09,cy-r*.06],[cx+r*.21,cy+r*.13],[cx,cy+r*.52]],primary,1.5,true,.98);
+    } else if (/wheel|ophanim/i.test(g)) {
+      ring(r*.68,primary,1.25,.95); ring(r*.42,secondary,1.15,.9);
+      strokePath([[cx-r*.72,cy],[cx+r*.72,cy]],primary,.85,false,.8); strokePath([[cx,cy-r*.72],[cx,cy+r*.72]],secondary,.85,false,.8);
+      for(let i=0;i<8;i++){const a=i*Math.PI/4;strokePath([[cx+Math.cos(a)*r*.42,cy+Math.sin(a)*r*.42],[cx+Math.cos(a)*r*.68,cy+Math.sin(a)*r*.68]],primary,.7,false,.7);}
+    } else if (/tree|sefirot|ilan/i.test(g)) {
+      const rows=[[0,-.72],[-.34,-.4],[.34,-.4],[-.34,0],[.34,0],[-.34,.38],[.34,.38],[0,.64],[0,.88],[0,-.98]];
+      const pts=rows.map(([x,y])=>[cx+x*r,cy+y*r]);
+      [[9,1],[9,2],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[3,5],[4,6],[5,6],[5,7],[6,7],[7,8]].forEach(([a,b])=>strokePath([pts[a],pts[b]],secondary,.6,false,.68));
+      pts.forEach((pt,i)=>dot(pt[0],pt[1],i===0?'#ffffff':(i%2?primary:secondary),i===0?2:1.35));
+    } else if (/gate|231|letter|alphabet/i.test(g)) {
+      const pts=Array.from({length:22},(_,i)=>{const a=-Math.PI/2+i*Math.PI*2/22;return [cx+Math.cos(a)*r*.69,cy+Math.sin(a)*r*.69];});
+      pts.forEach((pt,i)=>{strokePath([pt,pts[(i+7)%22]],i%2?primary:secondary,.42,false,.35);dot(pt[0],pt[1],i%2?secondary:primary,1.05);});
+      poly(6,r*.30,Math.PI/6,primary,.95,.9);dot(cx,cy,'#ffffff',2);
+    } else if (/rainbow|sapphire|firmament/i.test(g)) {
+      for(let i=0;i<4;i++){ctx.save();ctx.beginPath();ctx.arc(cx,cy+r*.12,r*(.38+i*.13),Math.PI*1.08,Math.PI*1.92);ctx.strokeStyle=i%2?secondary:primary;ctx.lineWidth=1.2-i*.15;ctx.globalAlpha=.92-i*.12;ctx.stroke();ctx.restore();}
+      strokePath([[cx-r*.56,cy+r*.16],[cx,cy-r*.5],[cx+r*.56,cy+r*.16]],secondary,.7,false,.45);
+    } else if (/three_mothers|tripartite/i.test(g)) {
+      for(let i=0;i<3;i++){const a=-Math.PI/2+i*Math.PI*2/3;const x=cx+Math.cos(a)*r*.43,y=cy+Math.sin(a)*r*.43;ringAround(x,y,r*.22,i===1?secondary:primary);}
+      strokePath([[cx,cy-r*.64],[cx+r*.56,cy+r*.34],[cx-r*.56,cy+r*.34]],primary,1.3,true,.9);dot(cx,cy,'#ffffff',1.8);
+    } else if (/four_living|faces|seraph/i.test(g)) {
+      for(let i=0;i<4;i++){const a=-Math.PI/2+i*Math.PI/2;const x=cx+Math.cos(a)*r*.37,y=cy+Math.sin(a)*r*.37;strokePath([[x,y-r*.19],[x+r*.16,y],[x,y+r*.19],[x-r*.16,y]],i%2?primary:secondary,.95,true,.9);dot(x,y,secondary,1.2);}
+      strokePath([[cx,cy-r*.60],[cx+r*.60,cy],[cx,cy+r*.60],[cx-r*.60,cy]],primary,.7,true,.55);
+    } else {
+      poly(7,r*.68,-Math.PI/2+index*.04,primary,1.0,.82);
+      poly(3,r*.34,Math.PI/2,secondary,1.0,.9);
+      ring(r*.34,primary,.7,.6); dot(cx,cy,'#ffffff',1.8);
+    }
+    // A small, legible centre point makes every seal readable even at 60 px.
+    dot(cx,cy,'#f8ffff',1.45);
+    function ringAround(x,y,rad,color){ctx.save();ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=1;ctx.globalAlpha=.88;ctx.stroke();ctx.restore();}
+    return true;
   }
 
   function renderJourneys() {
@@ -12129,11 +12270,7 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     // Mini medallions are rasterized once and then moved with a light CSS orbit.
     map.querySelectorAll('.journey-medallion-canvas').forEach((canvas, index) => {
       if (canvas.dataset.rendered === 'true') return;
-      renderSacredGeometry(canvas, canvas.dataset.journeyGeom, {
-        time: 0, yaw: 0.18 + index * 0.07, pitch: 0.16, letters: '', mini: true,
-        journeyId: canvas.dataset.journeyId
-      });
-      canvas.dataset.rendered = 'true';
+      canvas.dataset.rendered = renderJourneyMedallion(canvas, canvas.dataset.journeyGeom, canvas.dataset.journeyId, index) ? 'true' : 'false';
     });
 
     map.querySelectorAll('[data-start-journey]').forEach(btn => {
@@ -12149,25 +12286,25 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     const map = $('pilgrimJourneyMap');
     const routeSvg = $('pilgrimRouteSvg');
     if (!map || !routeSvg) return;
-    const mapRect = map.getBoundingClientRect();
-    if (mapRect.width < 2 || mapRect.height < 2) return; // The panel may still be hidden.
+    const rect = map.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
     const medallions = Array.from(map.querySelectorAll('.journey-medallion'));
     if (!medallions.length) return;
-    const h = Math.max(map.scrollHeight, mapRect.height, 1);
-    routeSvg.setAttribute('viewBox', `0 0 300 ${h}`);
-    const pts = medallions.map(el => {
-      const r = el.getBoundingClientRect();
-      return { x:(r.left + r.width / 2 - mapRect.left) * 300 / Math.max(1, mapRect.width), y:r.top + r.height / 2 - mapRect.top };
-    });
-    let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-    for (let i=0;i<pts.length-1;i++) {
-      const a=pts[i], b=pts[i+1];
-      const bend=(i%2===0?1:-1)*Math.min(19,Math.abs(b.y-a.y)*.075);
-      d += ` C ${(a.x+bend).toFixed(1)} ${(a.y+(b.y-a.y)*.34).toFixed(1)}, ${(b.x+bend).toFixed(1)} ${(a.y+(b.y-a.y)*.66).toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    const width = Math.max(map.scrollWidth, map.clientWidth, 1);
+    const height = Math.max(map.scrollHeight, map.clientHeight, 1);
+    routeSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    routeSvg.setAttribute('preserveAspectRatio', 'none');
+    routeSvg.style.width = `${width}px`;
+    routeSvg.style.height = `${height}px`;
+    const points = medallions.map(el => ({x:el.offsetLeft + el.offsetWidth / 2,y:el.offsetTop + el.offsetHeight / 2}));
+    let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+    for (let i=0;i<points.length-1;i++) {
+      const a=points[i],b=points[i+1],dx=Math.max(1,b.x-a.x);
+      const lift=(i%2===0?1:-1)*Math.min(16,dx*.022);
+      d += ` C ${(a.x+dx*.36).toFixed(1)} ${(a.y+lift).toFixed(1)}, ${(b.x-dx*.36).toFixed(1)} ${(b.y-lift).toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
     }
     ['.pilgrim-route-under','.pilgrim-route-halo','.pilgrim-route-glow','.pilgrim-route-filament','.pilgrim-route-pulse','.pilgrim-route-core']
       .forEach(sel=>routeSvg.querySelector(sel)?.setAttribute('d',d));
-    routeSvg.style.height = `${h}px`;
   }
 
   function getHebrewCalendarParts(date = new Date()) {
@@ -12184,8 +12321,8 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
   }
 
   function getPsalmPlainText(value) {
-    if (Array.isArray(value)) return value.flat(Infinity).map(v => String(v || '')).filter(Boolean).join(' ').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
-    return String(value || '').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+    if (Array.isArray(value)) return value.flat(Infinity).map(decodeSefariaPsalmText).filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
+    return decodeSefariaPsalmText(value);
   }
 
   let dailyPsalmState = { number:1, verses:[], text:'', hebrewDate:'' };
@@ -12303,10 +12440,36 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     return Boolean(converted && converted.gy && converted.gm && converted.gd);
   }
 
+  function decodeSefariaPsalmText(value) {
+    let text = String(value ?? '')
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<br\s*\/?\s*>/gi, ' ')
+      .replace(/<\/p\s*>/gi, ' ')
+      .replace(/<[^>]*>/g, ' ');
+    // Sefaria v1 may return HTML entities inside its Hebrew text arrays.
+    // Decode twice for escaped entities, then normalize spacing; never render returned HTML.
+    for (let i = 0; i < 2; i++) {
+      const decoder = document.createElement('textarea');
+      decoder.innerHTML = text;
+      text = decoder.value;
+    }
+    // A second sanitation pass handles markup that arrived HTML-escaped
+    // (for example, an encoded inline tag), and removes invisible direction marks
+    // that can make punctuation appear inside the Hebrew verse.
+    text = text.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]*>/g, ' ');
+    return text.replace(/&(?:thinsp|nbsp|#8201|#160);?/gi, ' ')
+      .replace(/[\u2000-\u200B\u202F\u2060\uFEFF\u200E\u200F\u061C]/g, ' ')
+      .replace(/[\u0000-\u001F\u007F]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+
   function normalizePsalmRecords(data, range) {
     const raw = data?.he ?? data?.text ?? [];
     const isVerseRange = Number.isFinite(range.fromVerse);
-    const clean = value => String(value || '').replace(/<[^>]*>/g,'').trim();
+    const clean = value => decodeSefariaPsalmText(value);
     const records = [];
     if (isVerseRange) {
       const flat = (Array.isArray(raw) ? raw.flat(Infinity) : [raw]).map(clean).filter(Boolean);
@@ -12324,7 +12487,7 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
   function monthlyTehillimCacheKey(parts) {
     const year = String(parts.year || 'unknown').replace(/[^0-9]/g, '');
     const month = String(parts.month || 'unknown').replace(/[^א-תA-Za-z0-9]/g, '');
-    return `merkavah.tehillim.portion.v2.${year}.${month}.${Math.max(1,Math.min(30,Number(parts.day)||1))}`;
+    return `merkavah.tehillim.portion.v3.${year}.${month}.${Math.max(1,Math.min(30,Number(parts.day)||1))}`;
   }
 
   function readMonthlyTehillimCache(parts) {
@@ -12868,22 +13031,64 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     if (legacy) legacy.textContent = descriptor.description || '';
   }
 
+  function updateBreathCouplingButton() {
+    const button = $('btnBreathCouplingToggle');
+    if (!button) return;
+    const active = Boolean(state.breathCouplingEnabled && state.stageView === 'vision');
+    button.setAttribute('aria-pressed', String(active));
+    button.textContent = active ? '♫ פעימה' : '♫ ללא פעימה';
+    button.setAttribute('aria-label', active ? 'כבה צימוד בין מד הנשימה לעוצמת הצליל' : 'הפעל צימוד בין מד הנשימה לעוצמת הצליל');
+  }
+
   function setStageView(view) {
     const vision = view === 'vision';
+    const wasVision = state.stageView === 'vision';
+    if (vision && !wasVision) state.breathVisionPreviousRails = {frequency:state.frequencyRailVisible !== false,breath:state.breathRailVisible !== false};
+    if (!vision && wasVision && state.breathVisionPreviousRails) {
+      state.frequencyRailVisible = state.breathVisionPreviousRails.frequency;
+      state.breathRailVisible = state.breathVisionPreviousRails.breath;
+      state.breathVisionPreviousRails = null;
+    }
     if (state.stageGuidanceOpen) setStageGuidance(false, 'guide');
     state.stageView = vision ? 'vision' : 'geometry';
     state.guidedVisionEnabled = vision;
+    // Breath-to-audio coupling is opt-in; entering the vision view never changes sound by itself.
+    state.breathCouplingEnabled = false;
     const overlay = $('stageOverlay');
     overlay?.classList.toggle('vision-mode', vision);
     overlay?.classList.toggle('guided-vision-active', vision);
+    overlay?.classList.toggle('breath-vision-mode', vision);
     $('btnGeometryView')?.classList.toggle('active', !vision);
     $('btnGuidedVision')?.classList.toggle('active', vision);
     $('btnGeometryView')?.setAttribute('aria-selected', String(!vision));
     $('btnGuidedVision')?.setAttribute('aria-selected', String(vision));
     $('btnGuidedVision')?.setAttribute('aria-pressed', String(vision));
-    const visionCopy = $('stageVisionCopy');
-    if (visionCopy) visionCopy.hidden = true;
-    if (vision) updateStageVisionCopy();
+    const title = $('stageTitleText');
+    if (title) title.textContent = vision ? 'חזון' : (getActiveStageSpec()?.name || getActiveStageSpec()?.title || 'התבוננות');
+    if ($('stageVisionCopy')) $('stageVisionCopy').hidden = true;
+    if ($('guidedFilmHud')) $('guidedFilmHud').hidden = true;
+    state.guidedFilmRunning = false;
+    state.guidedFilmCompleted = false;
+    state.guidedFilmElapsedMs = 0;
+    state.guidedFilmNarration = false;
+    state.guidedFilmSceneIndex = -1;
+    if (vision) {
+      state.breathRailVisible = true;
+      const breathRail = $('stageBreathRail');
+      if (breathRail) breathRail.hidden = false;
+      setStageRail('breath', true);
+      setStageRail('frequency', false);
+      if (state.breathMode === 'natural') state.breathMode = 'coherent';
+      document.querySelectorAll('#breathPatternMenu [data-breath-mode]').forEach(button => button.classList.toggle('active', button.dataset.breathMode === state.breathMode));
+    } else {
+      state.breathCouplingEnabled = false;
+      audioEngine.setBreathEnvelope(1, false);
+      setStageRail('frequency', state.frequencyRailVisible !== false);
+      setStageRail('breath', state.breathRailVisible !== false);
+      state.breathVisionPreviousRails = null;
+    }
+    updateBreathCouplingButton();
+    updateBreathBar(performance.now());
     const canvas = $('guidedSceneCanvas');
     if (canvas) canvas.dataset.cleared = 'false';
     state.lastGuidedSceneRender = 0;
@@ -12924,12 +13129,23 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
   function closeStage() {
     stopSpeech();
     state.speechOn = false;
+    if (state.stageView === 'vision' && state.breathVisionPreviousRails) {
+      setStageRail('frequency', state.breathVisionPreviousRails.frequency);
+      setStageRail('breath', state.breathVisionPreviousRails.breath);
+      state.breathVisionPreviousRails = null;
+    }
+    state.stageView = 'geometry';
     if ($('stageAutoRead')) $('stageAutoRead').checked = false;
     if ($('stageVoiceMenu')) $('stageVoiceMenu').hidden = true;
     if ($('btnStageSpeak')) $('btnStageSpeak').setAttribute('aria-expanded', 'false');
     $('stageOverlay').classList.remove('open');
     state.stageOpen = false;
     state.guidedVisionEnabled = false;
+    state.breathCouplingEnabled = false;
+    $('stageOverlay')?.classList.remove('breath-vision-mode');
+    updateBreathCouplingButton();
+    state.guidedFilmRunning = false; state.guidedFilmCompleted = false; state.guidedFilmElapsedMs = 0;
+    if ($('guidedFilmHud')) $('guidedFilmHud').hidden = true;
     $('btnGuidedVision').setAttribute('aria-pressed', 'false');
     $('btnGuidedVision').classList.remove('is-active');
     const sceneCanvas = $('guidedSceneCanvas');
@@ -12963,7 +13179,7 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     } else {
       $('stageStepBadge').textContent = 'התבוננות חופשית';
     }
-    $('stageTitleText').textContent = spec.name || spec.title;
+    $('stageTitleText').textContent = state.guidedVisionEnabled ? 'חזון' : (spec.name || spec.title);
     const stagePalette = getJourneyPalette(j.id);
     const stageElement = $('stageOverlay');
     stageElement.style.setProperty('--journey-accent', stagePalette.primary);
@@ -13189,7 +13405,31 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
           ? `${phasePrefix}<span class="breath-arrow breath-arrow-hold" aria-hidden="true">↔</span><span>שהייה</span>`
           : phaseLabel;
     phaseEl.dataset.phase = phaseKind;
-    audioEngine.setBreathEnvelope(freeBreathing ? 1 : level, Boolean(!freeBreathing && state.meditationRunning && !state.meditationCompleted));
+    const breathRail = $('stageBreathRail');
+    const breathCouplingActive = Boolean(state.breathCouplingEnabled && state.stageOpen && state.stageView === 'vision' && state.guidedVisionEnabled && state.breathRailVisible !== false && breathRail && !breathRail.hidden && state.meditationRunning && !state.meditationCompleted && !freeBreathing);
+    const coupling = $('breathCoupledReadout');
+    const couplingFill = $('breathCoupledFill');
+    const couplingValue = $('breathCoupledValue');
+    if (coupling) coupling.hidden = !breathCouplingActive;
+    if (breathCouplingActive) {
+      // The gain envelope has a 20% floor and a 100% ceiling; display the actual target sent to AudioParam.
+      const pct = Math.round((0.20 + 0.80 * level) * 100);
+      if (couplingFill) couplingFill.style.width = `${pct}%`;
+      if (couplingValue) couplingValue.textContent = `${pct}%`;
+      $('stageOverlay')?.style.setProperty('--breath-power', String(level));
+      const stageCanvas = state.guidedVisionEnabled ? $('guidedSceneCanvas') : $('stageCanvas');
+      if (stageCanvas) stageCanvas.style.filter = `drop-shadow(0 0 ${4 + level * 16}px rgba(128,220,255,${0.10 + level * 0.34}))`;
+      $('guidedSceneCanvas')?.style.setProperty('--breath-level', String(level));
+    } else {
+      $('stageOverlay')?.style.removeProperty('--breath-power');
+      $('stageCanvas')?.style.removeProperty('filter');
+      $('guidedSceneCanvas')?.style.removeProperty('filter');
+      $('guidedSceneCanvas')?.style.removeProperty('--breath-level');
+    }
+    // Do not touch the audio graph at all when coupling is off or another view is active.
+    if (state.breathCouplingEnabled && state.stageOpen && state.stageView === 'vision' && state.guidedVisionEnabled) {
+      audioEngine.setBreathEnvelope(level, breathCouplingActive);
+    }
     if (instructionEl) instructionEl.textContent = instruction;
     if (countdownEl) countdownEl.textContent = countdown;
     const trigger = $('btnBreathMenu');
@@ -13656,13 +13896,128 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     return { theme, glyph: '', focusWord, description };
   }
 
+  function formatGuidedClock(ms) {
+    const sec = Math.max(0, Math.floor(ms / 1000));
+    return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+  }
+
+  function currentGuidedFilmScene() {
+    const index = Math.min(GUIDED_FILM_SCENES.length - 1, Math.max(0, Math.floor(state.guidedFilmElapsedMs / 60000)));
+    return { index, scene: GUIDED_FILM_SCENES[index] };
+  }
+
+  function paintGuidedFilmScene(index, speak = false) {
+    const scene = GUIDED_FILM_SCENES[index];
+    if (!scene) return;
+    state.guidedFilmSceneIndex = index;
+    $('guidedFilmTitle') && ($('guidedFilmTitle').textContent = `${String(index+1).padStart(2,'0')} · ${scene.title}`);
+    $('guidedFilmPrompt') && ($('guidedFilmPrompt').textContent = scene.prompt);
+    $('guidedFilmSource') && ($('guidedFilmSource').textContent = scene.ref);
+    $('stageTitleText') && ($('stageTitleText').textContent = scene.title);
+    $('stageVerseText') && ($('stageVerseText').textContent = scene.verse);
+    $('stageVerseRef') && ($('stageVerseRef').textContent = scene.ref);
+    $('stagePromptText') && ($('stagePromptText').textContent = scene.prompt);
+    $('stageIntentText') && ($('stageIntentText').textContent = `כוונה: ${scene.intent}`);
+    $('stageVisionWord') && ($('stageVisionWord').textContent = scene.focus || scene.title);
+    $('stageVisionDescription') && ($('stageVisionDescription').textContent = scene.prompt);
+    const canvas = $('guidedSceneCanvas');
+    if (canvas) {
+      canvas.style.opacity = '0.12';
+      canvas.dataset.filmGeom = scene.geom;
+      requestAnimationFrame(() => { if (state.stageOpen && state.guidedVisionEnabled) canvas.style.opacity = '1'; });
+    }
+    state.stageNeedsRender = true;
+    state.lastGuidedSceneRender = 0;
+    if (speak && state.guidedFilmNarration) speakHebrewGracefully(scene.narration);
+  }
+
+  function startGuidedFilm(restart = true) {
+    if (!state.stageOpen) return;
+    if (restart || state.guidedFilmCompleted) {
+      state.guidedFilmElapsedMs = 0;
+      state.guidedFilmCompleted = false;
+    }
+    state.guidedFilmNarration = $('guidedFilmNarration') ? $('guidedFilmNarration').checked : true;
+    state.guidedFilmRunning = true;
+    state.guidedFilmLastTick = performance.now();
+    setStageView('vision');
+    $('guidedFilmHud').hidden = false;
+    // The film is ten minutes; paced breathing is offered as an optional guide. No sound starts without a user sound action.
+    state.breathMode = 'coherent';
+    state.breathRailVisible = true;
+    const breathRail = $('stageBreathRail');
+    if (breathRail) breathRail.hidden = false;
+    document.querySelectorAll('#breathPatternMenu [data-breath-mode]').forEach(button => {
+      button.classList.toggle('active', button.dataset.breathMode === 'coherent');
+    });
+    const breathHeading = $('btnBreathMenu')?.querySelector('.breath-gauge-heading');
+    if (breathHeading) breathHeading.textContent = 'נשימה · 4 / 6';
+    state.meditationDurationSec = 600;
+    state.meditationRemainingSec = 600;
+    state.meditationCompleted = false;
+    state.meditationRunning = true;
+    state.breathPhaseOriginSec = 0;
+    state.meditationDeadline = performance.now() + 600000;
+    paintMeditationTimer(performance.now());
+    updateBreathBar(performance.now());
+    paintGuidedFilmScene(0, true);
+    const pause = $('btnGuidedFilmPause'); if (pause) pause.textContent = 'השהה';
+    scheduleMainLoop();
+  }
+
+  function pauseGuidedFilm() {
+    if (!state.guidedFilmRunning) {
+      if (state.guidedFilmCompleted) return;
+      state.guidedFilmRunning = true;
+      state.guidedFilmLastTick = performance.now();
+      state.meditationDeadline = performance.now() + Math.max(0, state.meditationRemainingSec) * 1000;
+      state.meditationRunning = true;
+      $('btnGuidedFilmPause').textContent = 'השהה';
+    } else {
+      state.guidedFilmRunning = false;
+      state.meditationRemainingSec = Math.max(0, 600 - state.guidedFilmElapsedMs / 1000);
+      state.meditationRunning = false;
+      $('btnGuidedFilmPause').textContent = 'המשך';
+      audioEngine.setBreathEnvelope(1, false);
+    }
+    paintMeditationTimer(performance.now());
+    updateBreathBar(performance.now());
+  }
+
+  function updateGuidedFilm(now) {
+    if (!state.guidedFilmRunning) return;
+    if (state.guidedFilmLastTick) state.guidedFilmElapsedMs += Math.max(0, Math.min(100, now - state.guidedFilmLastTick));
+    state.guidedFilmLastTick = now;
+    const elapsed = Math.min(600000, state.guidedFilmElapsedMs);
+    const { index } = currentGuidedFilmScene();
+    $('guidedFilmClock') && ($('guidedFilmClock').textContent = `${formatGuidedClock(elapsed)} / 10:00`);
+    $('guidedFilmProgress') && ($('guidedFilmProgress').style.width = `${elapsed/600000*100}%`);
+    if (index !== state.guidedFilmSceneIndex) paintGuidedFilmScene(index, true);
+    if (elapsed >= 600000) {
+      state.guidedFilmElapsedMs = 600000;
+      state.guidedFilmRunning = false;
+      state.guidedFilmCompleted = true;
+      state.meditationRunning = false;
+      state.meditationCompleted = true;
+      state.meditationRemainingSec = 0;
+      audioEngine.setBreathEnvelope(1, false);
+      $('guidedFilmClock').textContent = '10:00 / 10:00';
+      $('guidedFilmPrompt').textContent = 'המסע הושלם. חזור לנשימה טבעית ובחר פעולה אחת לקחת איתך.';
+      $('btnGuidedFilmPause').textContent = 'הושלם';
+      paintMeditationTimer(now);
+      updateBreathBar(now);
+      stopSpeech();
+    }
+  }
+
   function drawGuidedScene(now) {
     const canvas = $('guidedSceneCanvas');
     if (!canvas || !state.stageOpen || !state.guidedVisionEnabled) return;
-    const spec = getActiveStageSpec();
+    const filmScene = state.guidedFilmRunning || state.guidedFilmCompleted ? GUIDED_FILM_SCENES[Math.max(0, state.guidedFilmSceneIndex)] : null;
+    const spec = filmScene || getActiveStageSpec();
     if (!spec || !spec.geom) return;
-    const journey = JOURNEYS[state.selectedJourneyIdx] || JOURNEYS[0];
-    // Vision mode uses the same source-specific structure as geometry mode; it never substitutes a generic scene.
+    const journey = JOURNEYS[state.selectedJourneyIdx] || JOURNEYS.find(j => j.id === 'tree_sefirot') || JOURNEYS[0];
+    // Film scenes follow a ten-step source-aware sequence instead of returning to station one.
     renderSacredGeometry(canvas, spec.geom, {
       isStage: true,
       time: state.animTime * 1000,
@@ -13675,6 +14030,174 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     canvas.dataset.cleared = 'false';
   }
 
+  // Ten-minute cinematic experience: separate from the journey stage and silent by design.
+  const CINEMATIC_VISION_SCENES = [
+    {title:'סף האור',geom:'ein_sof_spiral',letters:'',primary:'#dff7ff',secondary:'#c7b7ff',source:'יצירה חזותית מקורית; דימוי אור'},
+    {title:'מרכבה גאומטרית',geom:'merkavah_star_tetra',letters:'מֶרְכָּבָה',primary:'#b9eaff',secondary:'#f2d8a7',source:'סמל גאומטרי עכשווי; אינו תיאור מקראי של חזון יחזקאל'},
+    {title:'חיות הקודש',geom:'four_living_faces',letters:'חַיּוֹת',primary:'#d6eaff',secondary:'#f1d6b2',source:'יחזקאל א׳:ה׳–י׳; הצורה הגאומטרית היא המחשה מודרנית'},
+    {title:'אופנים',geom:'ophanim_four_wheels',letters:'אוֹפַנִּים',primary:'#b4f1f5',secondary:'#d8c7ff',source:'יחזקאל א׳:ט״ו–כ״א; המחשה תלת־ממדית מודרנית'},
+    {title:'היכלות',geom:'seven_palaces_mandala',letters:'הֵיכָלוֹת',primary:'#d8d5ff',secondary:'#f4d9af',source:'ספרות ההיכלות; דגם חזותי עכשווי'},
+    {title:'ל״ב נתיבות',geom:'sefer_yetzirah_paths',letters:'ל״ב',primary:'#c8f0ff',secondary:'#f1e2c6',source:'ספר יצירה א׳:א׳–ב׳; התרשים הוא עיבוד לימודי'},
+    {title:'שלוש האמות',geom:'three_mothers',letters:'א מ ש',primary:'#bceeff',secondary:'#f2c995',source:'ספר יצירה ג׳; צבעי ההמחשה אינם התאמה מסורתית'},
+    {title:'רל״א שערים',geom:'gates_231_wheel',letters:'רל״א',primary:'#d4e9ff',secondary:'#d9c6ff',source:'ספר יצירה ב׳:ד׳–ה׳; מבנה חזותי נבחר'},
+    {title:'רקיע',geom:'sapphire_firmament',letters:'רָקִיעַ',primary:'#a9e6ff',secondary:'#f1e2cf',source:'יחזקאל א׳:כ״ב–כ״ו; המחשה אמנותית'},
+    {title:'אור חוזר',geom:'emanation_spiral',letters:'אוֹר',primary:'#f0e1ff',secondary:'#fff0c9',source:'דימוי חזותי מקורי; אינו שחזור של תרשים היסטורי'}
+  ];
+  const CINEMATIC_FILM_DURATION = 600000;
+  const CINEMATIC_SCENE_DURATION = 60000;
+  const CINEMATIC_FILM_AUDIT = (() => {
+    const issues = [];
+    if (CINEMATIC_VISION_SCENES.length !== 10) issues.push('מספר המצבים הקולנועיים אינו 10');
+    if (CINEMATIC_FILM_DURATION !== 600000 || CINEMATIC_SCENE_DURATION * CINEMATIC_VISION_SCENES.length !== CINEMATIC_FILM_DURATION) issues.push('משך הסרט אינו 10 דקות בדיוק');
+    CINEMATIC_VISION_SCENES.forEach((scene, index) => {
+      if (!scene.title || !scene.source) issues.push(`מצב ${index + 1}: חסרים שם או תיאור מקור`);
+      if (!GEOMETRY_CATALOG[scene.geom] || !RENDERED_GEOMETRY_IDS.has(scene.geom)) issues.push(`מצב ${index + 1}: אין גאומטריה תקינה (${scene.geom})`);
+    });
+    return { ok: issues.length === 0, sceneCount: CINEMATIC_VISION_SCENES.length, durationMs: CINEMATIC_FILM_DURATION, silent: true, issues };
+  })();
+  window.__MERKAVAH_CINEMATIC_AUDIT__ = CINEMATIC_FILM_AUDIT;
+  if (!CINEMATIC_FILM_AUDIT.ok) console.error('בדיקת רצף החזון הקולנועי נכשלה:', CINEMATIC_FILM_AUDIT.issues);
+  let cinematicFilmResizeObserver = null;
+  let cinematicFilmAudio = {ctx:null,master:null,compressor:null,oscillators:[],gains:[]};
+
+  function cinematicClock(ms) {
+    const s=Math.max(0,Math.min(600,Math.floor(ms/1000)));
+    return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  }
+  function updateCinematicFilmHUD() {
+    const elapsed=Math.min(CINEMATIC_FILM_DURATION,state.cinematicFilmElapsedMs);
+    const clock=$('cinematicFilmClock'),bar=$('cinematicFilmProgress'),pause=$('btnCinematicFilmPause');
+    if(clock) clock.textContent=`${cinematicClock(elapsed)} / 10:00`;
+    if(bar) bar.style.width=`${elapsed/CINEMATIC_FILM_DURATION*100}%`;
+    if(pause) pause.textContent=state.cinematicFilmRunning?'השהה':elapsed>=CINEMATIC_FILM_DURATION?'הושלם':'המשך';
+    const scene=CINEMATIC_VISION_SCENES[Math.min(9,Math.floor(elapsed/CINEMATIC_SCENE_DURATION))];
+    if($('cinematicFilmOverlay')&&scene) $('cinematicFilmOverlay').dataset.currentVisual=scene.title;
+  }
+  function updateCinematicAudioButton() {
+    const b=$('btnCinematicFilmSound');
+    if(!b)return;
+    b.setAttribute('aria-pressed',String(state.cinematicAudioEnabled));
+    b.textContent=state.cinematicAudioEnabled?'♫ צליל פעיל':'♫ צליל כבוי';
+  }
+  function setCinematicFilmVolume() {
+    const range=$('cinematicFilmVolume');
+    const value=Number(range?.value??state.cinematicAudioVolume);
+    state.cinematicAudioVolume=Math.max(0,Math.min(35,Number.isFinite(value)?value:18));
+    if($('cinematicFilmVolumeLabel')) $('cinematicFilmVolumeLabel').textContent=`${Math.round(state.cinematicAudioVolume)}%`;
+    const ctx=cinematicFilmAudio.ctx,master=cinematicFilmAudio.master;
+    if(!ctx||!master||ctx.state==='closed')return;
+    const target=state.cinematicAudioEnabled&&state.cinematicFilmRunning&&!state.pageHidden?(state.cinematicAudioVolume/35)*.12:0;
+    const now=ctx.currentTime;
+    if(typeof master.gain.cancelAndHoldAtTime==='function')master.gain.cancelAndHoldAtTime(now);else master.gain.cancelScheduledValues(now);
+    master.gain.setTargetAtTime(target,now,.24);
+  }
+  async function toggleCinematicFilmAudio() {
+    if(state.cinematicAudioEnabled){state.cinematicAudioEnabled=false;setCinematicFilmVolume();updateCinematicAudioButton();return;}
+    const AudioClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioClass){showNodeToast('השמע אינו נתמך','המכשיר או הדפדפן אינם מאפשרים Web Audio.');return;}
+    try{
+      if(!cinematicFilmAudio.ctx||cinematicFilmAudio.ctx.state==='closed'){
+        const ctx=new AudioClass(),compressor=ctx.createDynamicsCompressor(),master=ctx.createGain();
+        compressor.threshold.value=-24;compressor.knee.value=12;compressor.ratio.value=8;compressor.attack.value=.012;compressor.release.value=.24;
+        master.gain.value=0;compressor.connect(master);master.connect(ctx.destination);
+        const oscillators=[],gains=[];
+        [146.83,220,293.66].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=i===1?'sine':'triangle';osc.frequency.value=freq;gain.gain.value=[.20,.115,.055][i];osc.connect(gain);gain.connect(compressor);osc.start();oscillators.push(osc);gains.push(gain);});
+        cinematicFilmAudio={ctx,master,compressor,oscillators,gains};
+      }
+      if(cinematicFilmAudio.ctx.state!=='running')await cinematicFilmAudio.ctx.resume();
+      if(cinematicFilmAudio.ctx.state!=='running')throw new Error('AudioContext did not start');
+      state.cinematicAudioEnabled=true;setCinematicFilmVolume();updateCinematicAudioButton();
+    }catch(error){state.cinematicAudioEnabled=false;updateCinematicAudioButton();console.warn('Cinematic audio start failed:',error);showNodeToast('לא ניתן להפעיל את הצליל','בדוק את מצב השקט ועוצמת המדיה ונסה שוב.');}
+  }
+  function closeCinematicFilmAudio() {
+    state.cinematicAudioEnabled=false;updateCinematicAudioButton();
+    const audio=cinematicFilmAudio;if(!audio.ctx)return;
+    const ctx=audio.ctx;
+    // Detach the old graph immediately so a rapid exit/re-entry cannot reuse a context being closed.
+    cinematicFilmAudio={ctx:null,master:null,compressor:null,oscillators:[],gains:[]};
+    try{
+      const now=ctx.currentTime;audio.master.gain.cancelScheduledValues(now);audio.master.gain.setTargetAtTime(0,now,.08);
+      window.setTimeout(()=>{
+        audio.oscillators.forEach(n=>{try{n.stop();n.disconnect();}catch(_){}});
+        audio.gains.forEach(n=>{try{n.disconnect();}catch(_){}});
+        try{audio.compressor.disconnect();audio.master.disconnect();}catch(_){}
+        if(ctx.state!=='closed')void ctx.close().catch(()=>{});
+      },300);
+    }catch(error){console.warn('Cinematic audio cleanup:',error);try{void ctx.close().catch(()=>{});}catch(_){}}
+  }
+  function drawCinematicFilmParticles(now) {
+    const canvas=$('cinematicFilmParticles');if(!canvas)return;
+    const rect=canvas.getBoundingClientRect();if(rect.width<2||rect.height<2)return;
+    const dpr=Math.min(window.devicePixelRatio||1,1.5),w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    const ctx=canvas.getContext('2d');if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.width,rect.height);
+    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches,time=reduced?0:now*.00007;
+    for(let i=0;i<74;i++){
+      const a=(Math.sin(i*127.1+2.3)*43758.5453)%1,b=(Math.sin(i*311.7+9.2)*24634.6345)%1;
+      const fx=a-Math.floor(a),fy=b-Math.floor(b),x=fx*rect.width+Math.sin(time+i*.71)*(3+i%7),y=(fy*rect.height+(reduced?0:time*(8+i%11)*35))%rect.height;
+      const alpha=.13+(i%6)*.045;ctx.beginPath();ctx.fillStyle=i%3===0?`rgba(232,220,255,${alpha})`:i%3===1?`rgba(202,244,255,${alpha})`:`rgba(255,237,207,${alpha})`;ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=i%8===0?8:3;ctx.arc(x,y,.55+(i%5)*.22,0,Math.PI*2);ctx.fill();
+    }
+    ctx.shadowBlur=0;
+  }
+  function drawCinematicFilm(now) {
+    if(!state.cinematicFilmOpen)return;
+    const index=Math.max(0,Math.min(9,Math.floor(state.cinematicFilmElapsedMs/CINEMATIC_SCENE_DURATION))),scene=CINEMATIC_VISION_SCENES[index];
+    let target=state.cinematicFilmActiveCanvas;
+    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    if(state.cinematicFilmNeedsRender||index!==state.cinematicFilmSceneIndex){
+      target=state.cinematicFilmSceneIndex<0?0:1-state.cinematicFilmActiveCanvas;
+      const canvas=$(`cinematicFilmGeometry${target===0?'A':'B'}`);
+      if(canvas){renderSacredGeometry(canvas,scene.geom,{time:reduced?0:now*.16,yaw:reduced?.7:state.rotYaw+now*.000012,pitch:state.rotPitch*.72,letters:scene.letters,palettePrimary:scene.primary,paletteSecondary:scene.secondary,journeyId:'merkavah'});canvas.dataset.visualScene=scene.title;canvas.dataset.visualSource=scene.source;canvas.classList.add('is-current');}
+      if(state.cinematicFilmSceneIndex>=0)$(`cinematicFilmGeometry${state.cinematicFilmActiveCanvas===0?'A':'B'}`)?.classList.remove('is-current');
+      state.cinematicFilmActiveCanvas=target;state.cinematicFilmSceneIndex=index;state.cinematicFilmNeedsRender=false;
+    }else if(!reduced&&now-state.cinematicFilmLastRender>=1000/18){
+      const canvas=$(`cinematicFilmGeometry${target===0?'A':'B'}`);
+      if(canvas)renderSacredGeometry(canvas,scene.geom,{time:now*.16,yaw:state.rotYaw+now*.000012,pitch:state.rotPitch*.72,letters:scene.letters,palettePrimary:scene.primary,paletteSecondary:scene.secondary,journeyId:'merkavah'});
+    }
+    drawCinematicFilmParticles(now);state.cinematicFilmLastRender=now;updateCinematicFilmHUD();
+  }
+  function updateCinematicFilm(now) {
+    if(!state.cinematicFilmRunning)return;
+    const delta=Math.max(0,Math.min(120,now-state.cinematicFilmLastTick));state.cinematicFilmLastTick=now;
+    state.cinematicFilmElapsedMs=Math.min(CINEMATIC_FILM_DURATION,state.cinematicFilmElapsedMs+delta);
+    const index=Math.min(9,Math.floor(state.cinematicFilmElapsedMs/CINEMATIC_SCENE_DURATION));
+    if(index!==state.cinematicFilmSceneIndex)state.cinematicFilmNeedsRender=true;
+    if(state.cinematicFilmElapsedMs>=CINEMATIC_FILM_DURATION){state.cinematicFilmRunning=false;state.cinematicFilmElapsedMs=CINEMATIC_FILM_DURATION;if($('cinematicFilmCompletion'))$('cinematicFilmCompletion').hidden=false;setCinematicFilmVolume();}
+    updateCinematicFilmHUD();
+  }
+  function resizeCinematicFilm(){if(!state.cinematicFilmOpen)return;state.cinematicFilmNeedsRender=true;state.cinematicFilmLastRender=0;scheduleMainLoop();}
+  function openCinematicFilm(restart=true) {
+    if(state.stageOpen)closeStage();
+    if(typeof stopSpeech==='function')stopSpeech();
+    const overlay=$('cinematicFilmOverlay');if(!overlay)return;
+    if(!state.cinematicFilmOpen){
+      state.cinematicPreviousAppAudioOn=Boolean(state.audioOn);
+      if(state.cinematicPreviousAppAudioOn)void audioEngine.setEnabled(false);
+    }
+    if(restart||state.cinematicFilmElapsedMs>=CINEMATIC_FILM_DURATION){state.cinematicFilmElapsedMs=0;state.cinematicFilmSceneIndex=-1;state.cinematicFilmActiveCanvas=0;state.cinematicFilmNeedsRender=true;if($('cinematicFilmCompletion'))$('cinematicFilmCompletion').hidden=true;}
+    state.cinematicFilmOpen=true;state.cinematicFilmRunning=true;state.cinematicFilmLastTick=performance.now();state.cinematicFilmLastRender=0;state.lastFrameTime=0;
+    overlay.hidden=false;overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('cinematic-film-open');
+    setCinematicFilmVolume();updateCinematicFilmHUD();updateCinematicAudioButton();
+    requestAnimationFrame(()=>{resizeCinematicFilm();drawCinematicFilm(performance.now());});scheduleMainLoop();
+  }
+  function pauseCinematicFilm(){if(!state.cinematicFilmOpen||state.cinematicFilmElapsedMs>=CINEMATIC_FILM_DURATION)return;state.cinematicFilmRunning=!state.cinematicFilmRunning;state.cinematicFilmLastTick=performance.now();setCinematicFilmVolume();updateCinematicFilmHUD();if(state.cinematicFilmRunning)scheduleMainLoop();}
+  function exitCinematicFilm(){
+    const overlay=$('cinematicFilmOverlay');
+    const restoreAppAudio=state.cinematicPreviousAppAudioOn;
+    state.cinematicPreviousAppAudioOn=false;
+    state.cinematicFilmOpen=false;state.cinematicFilmRunning=false;state.cinematicFilmLastTick=0;state.cinematicFilmNeedsRender=true;closeCinematicFilmAudio();
+    if(overlay){overlay.classList.remove('open');overlay.hidden=true;overlay.setAttribute('aria-hidden','true');}
+    document.body.classList.remove('cinematic-film-open');
+    if(restoreAppAudio)void audioEngine.setEnabled(true);
+  }
+
+  function installJourneyCanvasObservers(){
+    const map=$('pilgrimJourneyMap');if(!map)return;let pending=0;
+    const paint=()=>{if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{pending=0;if(!map.getClientRects().length)return;map.querySelectorAll('.journey-medallion-canvas').forEach((canvas,index)=>{const r=canvas.getBoundingClientRect();if(r.width<12||r.height<12){canvas.dataset.rendered='false';return;}const key=`${Math.round(r.width)}x${Math.round(r.height)}@${Math.min(devicePixelRatio||1,2)}`;if(canvas.dataset.rendered!=='true'||canvas.dataset.drawnSize!==key){const ok=renderJourneyMedallion(canvas,canvas.dataset.journeyGeom,canvas.dataset.journeyId,index);canvas.dataset.rendered=ok?'true':'false';if(ok)canvas.dataset.drawnSize=key;}});updatePilgrimRouteGeometry();});};
+    if('ResizeObserver'in window){const ro=new ResizeObserver(paint);ro.observe(map);map.querySelectorAll('.journey-medallion-canvas').forEach(c=>ro.observe(c));const mo=new MutationObserver(()=>{map.querySelectorAll('.journey-medallion-canvas').forEach(c=>ro.observe(c));paint();});mo.observe(map,{childList:true,subtree:true});map.__merkavahResizeObserver=ro;map.__merkavahMutationObserver=mo;}
+    window.addEventListener('resize',paint,{passive:true});window.addEventListener('orientationchange',paint,{passive:true});map.addEventListener('scroll',updatePilgrimRouteGeometry,{passive:true});paint();
+  }
+
   function mainLoop(now) {
     if (state.pageHidden) return;
     const rawDelta = state.lastFrameTime ? (now - state.lastFrameTime) / 1000 : 1 / 60;
@@ -13685,7 +14208,15 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     }
     state.animTime += state.motionPaused ? 0 : dt * 0.34 * state.motionSpeed;
 
+    if (state.cinematicFilmOpen) {
+      if (state.cinematicFilmRunning) updateCinematicFilm(now);
+      if (state.cinematicFilmNeedsRender || now - state.cinematicFilmLastRender >= 1000 / 18) drawCinematicFilm(now);
+      if (state.cinematicFilmRunning) scheduleMainLoop();
+      return;
+    }
+
     if (state.stageOpen) {
+      if (state.guidedFilmRunning) updateGuidedFilm(now);
       if (state.guidedVisionEnabled && now - state.lastGuidedSceneRender >= 1000 / 24) {
         drawGuidedScene(now);
         state.lastGuidedSceneRender = now;
@@ -13760,6 +14291,7 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
   let rafActive = false;
   function mainLoopIsNeeded() {
     if (state.pageHidden) return false;
+    if (state.cinematicFilmOpen) return state.cinematicFilmRunning || state.cinematicFilmNeedsRender;
     if (state.stageOpen) return state.stageNeedsRender || !state.motionPaused || state.meditationRunning || state.guidedVisionEnabled;
     return state.activeView === 'journeys' || state.activeView === 'library' || state.activeView === 'lab';
   }
@@ -13771,6 +14303,11 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
   document.addEventListener('visibilitychange', () => {
     state.pageHidden = document.hidden;
     state.lastFrameTime = 0;
+    if (state.pageHidden && state.breathCouplingEnabled) audioEngine.setBreathEnvelope(1, false);
+    if (state.cinematicFilmOpen) {
+      if (state.cinematicFilmRunning && !state.pageHidden) state.cinematicFilmLastTick = performance.now();
+      setCinematicFilmVolume();
+    }
     if (!state.pageHidden) scheduleMainLoop();
   });
 
@@ -13789,6 +14326,22 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     renderPrayerSection();
     renderArchitectSection();
     renderLibraryAndFreeSelects();
+    installJourneyCanvasObservers();
+    const filmOverlay = $('cinematicFilmOverlay');
+    if (filmOverlay && 'ResizeObserver' in window) {
+      cinematicFilmResizeObserver = new ResizeObserver(() => resizeCinematicFilm());
+      cinematicFilmResizeObserver.observe(filmOverlay);
+    }
+    $('btnQuickOpenFree')?.addEventListener('click', openCinematicFilm);
+    $('btnCinematicFilmPause')?.addEventListener('click', pauseCinematicFilm);
+    $('btnCinematicFilmRestart')?.addEventListener('click', () => openCinematicFilm(true));
+    $('btnCinematicFilmExit')?.addEventListener('click', exitCinematicFilm);
+    $('btnCinematicFilmSound')?.addEventListener('click', () => { void toggleCinematicFilmAudio(); });
+    $('cinematicFilmVolume')?.addEventListener('input', setCinematicFilmVolume);
+    $('cinematicFilmVolume')?.addEventListener('change', setCinematicFilmVolume);
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && state.cinematicFilmOpen) { event.preventDefault(); exitCinematicFilm(); }
+    });
 
     const setLetterWorkshopView = key => {
       document.querySelectorAll('#view-architect [data-letter-panel]').forEach(panel => {
@@ -14298,6 +14851,13 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     });
     updateFrequencyRailActive();
     $('btnMeditationStart').addEventListener('click', toggleMeditationTimer);
+    $('btnBreathCouplingToggle')?.addEventListener('click', () => {
+      if (state.stageView !== 'vision' || !state.stageOpen) return;
+      state.breathCouplingEnabled = !state.breathCouplingEnabled;
+      if (!state.breathCouplingEnabled) audioEngine.setBreathEnvelope(1, false);
+      updateBreathCouplingButton();
+      updateBreathBar(performance.now());
+    });
     $('btnMeditationReset').addEventListener('click', resetMeditationTimer);
     $('meditationDurationSelect').addEventListener('change', () => {
       if (state.meditationRunning) state.meditationRunning = false;
@@ -22184,5 +22744,264 @@ body::after{opacity:.20!important}
 #view-journeys #heichalProgressCount{font-size:.59rem!important;color:rgba(223,240,255,.55)!important;letter-spacing:.13em!important;}
 </style>
 
-</body>
+<script id="merkavah-v31-interaction-polish">
+(() => {
+  const $ = id => document.getElementById(id);
+  // One clear beginner path; deeper source-study stays available on demand.
+  const prayerView = $('view-prayer');
+  if (prayerView && !prayerView.dataset.v31Enhanced) {
+    prayerView.dataset.v31Enhanced = 'true';
+    const deepNodes = ['sodOrbitStudy','sodDepthTitle','sodAscentTitle','sulamTitle']
+      .map(id => id === 'sodDepthTitle' ? $(id)?.closest('.sod-depth-card') : $(id)?.closest('section.card, section.sod-orbit-study'))
+      .filter((node, i, arr) => node && node.parentElement === prayerView && arr.indexOf(node) === i);
+    if (deepNodes.length) {
+      const details = document.createElement('details');
+      details.className = 'prayer-deep-dive';
+      const summary = document.createElement('summary');
+      summary.innerHTML = '<span>העמקה בתורת הסוד</span><small>מקורות · מבנה · תרגול מתקדם</small>';
+      details.appendChild(summary);
+      const note = document.createElement('p');
+      note.className = 'prayer-deep-dive-note';
+      note.textContent = 'כאן נמצאים העיון והתרגולים המורחבים. אין צורך להתחיל מהם: בחר תחילה פסוק אחד, הבן את פשטו, ורק אז פתח את ההעמקה.';
+      details.appendChild(note);
+      prayerView.insertBefore(details, deepNodes[0]);
+      deepNodes.forEach(node => details.appendChild(node));
+    }
+  }
+  $('btnBeginPrayerPath')?.addEventListener('click', () => {
+    $('view-prayer')?.querySelector('.ana-prayer-card')?.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('btnGuidedFilmPause')?.addEventListener('click', () => pauseGuidedFilm());
+  $('btnGuidedFilmRestart')?.addEventListener('click', () => startGuidedFilm(true));
+  // Keep the main meditation controls in sync with the ten-minute film.
+  $('btnMeditationStart')?.addEventListener('click', event => {
+    if ($('guidedFilmHud') && !$('guidedFilmHud').hidden) {
+      event.preventDefault(); event.stopImmediatePropagation(); pauseGuidedFilm();
+    }
+  }, true);
+  $('btnMeditationReset')?.addEventListener('click', event => {
+    if ($('guidedFilmHud') && !$('guidedFilmHud').hidden) {
+      event.preventDefault(); event.stopImmediatePropagation(); startGuidedFilm(true);
+    }
+  }, true);
+  if ($('guidedFilmNarration')) { $('guidedFilmNarration').checked = false; $('guidedFilmNarration').disabled = true; }
+  $('btnGuidedVision')?.setAttribute('aria-label','מצב חזון — גאומטריה ונשימה בלבד');
+  $('btnGuidedVision')?.setAttribute('title','חזון · גאומטריה ונשימה');
+})();
+</script>
+
+<style id="merkavah-v31-celestial-refinement">
+:root{--mk-sky:#8fe4ff;--mk-ice:#e8fbff;--mk-aqua:#47c9ee;--mk-amethyst:#c9b8ff;--mk-gold:#f3d49a;}
+html,body{background-color:#061a35!important;color:#eaf8ff!important;}
+body{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(86,190,243,.20),transparent 52%),
+  radial-gradient(ellipse at 8% 38%,rgba(72,149,224,.12),transparent 44%),
+  radial-gradient(ellipse at 94% 66%,rgba(168,190,255,.10),transparent 40%),
+  linear-gradient(180deg,#0a3156 0%,#092747 38%,#061a35 100%)!important;
+}
+.view-panel{background:transparent!important;}
+.card,.prayer-hub-grid article,.journey-stop-card{
+ background:linear-gradient(145deg,rgba(23,69,108,.78),rgba(7,26,55,.88))!important;
+ border-color:rgba(145,218,250,.25)!important;
+ box-shadow:0 14px 42px rgba(0,10,30,.22),inset 0 1px 0 rgba(229,250,255,.075)!important;
+}
+#view-prayer .prayer-beginner-route{
+ margin:0 0 16px;padding:16px 16px 14px;border:1px solid rgba(147,224,255,.34);border-radius:22px;
+ background:radial-gradient(ellipse at 12% 0%,rgba(129,223,255,.20),transparent 55%),linear-gradient(135deg,rgba(22,76,120,.72),rgba(9,30,64,.90));
+ box-shadow:0 15px 38px rgba(0,10,36,.22),inset 0 1px rgba(255,255,255,.12);
+}
+.prayer-beginner-heading{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.prayer-beginner-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:#f5fdff;background:radial-gradient(circle,rgba(205,247,255,.30),rgba(79,188,235,.10));border:1px solid rgba(197,243,255,.42);font-size:1.3rem;box-shadow:0 0 18px rgba(109,211,255,.24)}
+.prayer-beginner-heading strong{display:block;color:#f2fcff;font-size:1.02rem}
+.prayer-beginner-heading p{margin:3px 0 0;color:rgba(218,242,255,.72);font-size:.77rem}
+.prayer-beginner-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.prayer-beginner-steps>div{padding:9px 10px;border-inline-start:1px solid rgba(162,224,255,.28);min-width:0}
+.prayer-beginner-steps b{display:block;color:#b8eeff;font-size:.72rem;margin-bottom:4px}
+.prayer-beginner-steps span{display:block;color:rgba(232,247,255,.80);font-size:.68rem;line-height:1.45}
+#btnBeginPrayerPath{margin-top:12px;padding:9px 16px;border-radius:999px;border:1px solid rgba(188,238,255,.44);background:linear-gradient(110deg,rgba(93,190,235,.24),rgba(193,182,255,.16));color:#f2fbff;font:600 .78rem 'Heebo',sans-serif}
+.prayer-deep-dive{margin:14px 0 22px;padding:0 14px 14px;border:1px solid rgba(146,218,251,.25);border-radius:18px;background:linear-gradient(145deg,rgba(19,59,95,.55),rgba(7,25,51,.72))}
+.prayer-deep-dive>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;color:#dff7ff;font-weight:700}
+.prayer-deep-dive>summary::-webkit-details-marker{display:none}
+.prayer-deep-dive>summary::after{content:'＋';color:#a7e7ff;font-size:1.1rem}
+.prayer-deep-dive[open]>summary::after{content:'−'}
+.prayer-deep-dive>summary small{color:rgba(190,228,247,.62);font-size:.67rem;font-weight:400}
+.prayer-deep-dive-note{margin:0 0 12px;color:rgba(224,242,255,.68);font-size:.77rem;line-height:1.55}
+.prayer-deep-dive>section{margin:12px 0!important}
+#view-prayer .ana-line-text{color:#effcff!important;text-shadow:0 0 12px rgba(130,220,255,.22),0 0 28px rgba(93,185,245,.12)!important}
+#view-prayer .ana-line-signature{gap:3px!important}
+#view-prayer .ana-letter-cell{
+ color:#e9fcff!important;border-color:rgba(147,228,255,.46)!important;
+ background:linear-gradient(145deg,rgba(167,235,255,.22),rgba(79,173,226,.075))!important;
+ text-shadow:0 0 7px rgba(137,231,255,.9),0 0 18px rgba(102,196,255,.55)!important;
+ box-shadow:inset 0 0 10px rgba(165,236,255,.10),0 0 10px rgba(92,190,255,.12)!important;
+}
+#view-prayer .ana-line-text::selection{background:rgba(104,210,255,.32)}
+#view-prayer .daily-psalm-preview,#view-prayer .daily-psalm-weekday-verse,#view-prayer .daily-psalm-full-text{unicode-bidi:plaintext;direction:rtl;overflow-wrap:anywhere;word-break:normal}
+#view-prayer .prayer-card-meta{color:rgba(211,237,255,.68)!important}
+#view-journeys .journey-stop-card{border-color:rgba(145,222,255,.30)!important}
+#view-journeys .journey-medallion{border-color:rgba(167,231,255,.70)!important;background:radial-gradient(circle at 50% 40%,rgba(150,227,255,.24),rgba(11,37,69,.97) 72%)!important;box-shadow:0 0 0 5px rgba(111,203,246,.07),0 0 26px rgba(81,184,238,.25),inset 0 0 20px rgba(170,232,255,.12)!important}
+#view-journeys .journey-medallion-canvas{opacity:1!important;visibility:visible!important;filter:drop-shadow(0 0 7px rgba(120,217,255,.52))!important}
+.journey-route-glow,.pilgrim-route-glow{filter:drop-shadow(0 0 7px rgba(102,216,255,.72))!important}
+#stageOverlay{background:radial-gradient(ellipse at 50% 28%,rgba(63,166,220,.17),transparent 56%),linear-gradient(180deg,#092c4d,#061a35 75%)!important}
+#stageOverlay .frequency-current{color:#e8fbff!important;text-shadow:0 0 14px rgba(117,220,255,.38)!important}
+.breath-coupled-readout{margin:8px 0 0;padding:8px 9px;border:1px solid rgba(137,219,255,.27);border-radius:12px;background:rgba(35,105,145,.16)}
+.breath-coupled-readout[hidden]{display:none!important}
+.breath-coupled-readout>div{display:flex;justify-content:space-between;gap:8px;color:rgba(222,245,255,.82);font-size:.64rem}
+.breath-coupled-readout b{color:#eaffff;font-variant-numeric:tabular-nums}
+.breath-coupled-track{display:block;height:4px;margin-top:7px;overflow:hidden;border-radius:999px;background:rgba(217,243,255,.14)}
+.breath-coupled-track em{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#72d7ff,#e1fbff,#c9b9ff);box-shadow:0 0 12px rgba(130,221,255,.65);transition:width .12s linear}
+#stageCanvas{transition:filter .16s ease-out}
+#guidedSceneCanvas{transition:opacity 1.15s cubic-bezier(.2,.7,.2,1),filter 1.15s ease;filter:drop-shadow(0 0 18px rgba(108,214,255,.12))}
+.guided-film-hud{position:absolute;z-index:40;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 164px);max-width:580px;margin:0 auto;padding:13px 15px;border:1px solid rgba(156,228,255,.34);border-radius:20px;background:linear-gradient(145deg,rgba(11,43,78,.88),rgba(5,20,46,.90));backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 14px 44px rgba(0,8,28,.34),inset 0 1px rgba(255,255,255,.11)}
+.guided-film-hud[hidden]{display:none!important}
+.guided-film-top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#f0fcff;font-size:.79rem}
+#guidedFilmClock{font-variant-numeric:tabular-nums;color:#b5eaff;font-size:.72rem}
+#guidedFilmPrompt{margin:8px 0;color:rgba(238,249,255,.88);font-size:.78rem;line-height:1.55}
+.guided-film-progress{height:4px;border-radius:99px;background:rgba(219,243,255,.14);overflow:hidden}
+.guided-film-progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6dd5ff,#e8fcff,#c7b5ff);box-shadow:0 0 12px rgba(116,219,255,.55)}
+.guided-film-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px;margin-top:10px}
+.guided-film-actions label{display:flex;align-items:center;gap:5px;color:rgba(222,242,255,.78);font-size:.66rem}
+.guided-film-actions button{border:1px solid rgba(155,225,255,.38);border-radius:99px;background:rgba(97,182,225,.12);padding:6px 11px;color:#edfbff;font-size:.68rem}
+.guided-film-hud>small{display:block;margin-top:8px;color:rgba(179,223,247,.65);font-size:.64rem}
+.stage-vision-copy{filter:drop-shadow(0 0 20px rgba(95,201,255,.18))}
+@media(max-width:430px){.prayer-beginner-route{padding:13px!important}.prayer-beginner-steps{gap:4px}.prayer-beginner-steps>div{padding:7px 5px}.prayer-beginner-steps span{font-size:.62rem}.guided-film-hud{bottom:calc(env(safe-area-inset-bottom) + 156px);padding:10px 12px}.guided-film-actions{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){#stageCanvas,.breath-coupled-track em{transition:none!important}}
+</style>
+
+
+<style id="merkavah-heavenly-experience-final">
+:root{--bg-deep:#153a5b;--bg-surface:rgba(24,69,103,.72);--bg-elevated:rgba(30,83,121,.82);--gold:#f4d9a8;--gold-bright:#fff2d5;--celestial:#91e8ff;--text-main:#f2fbff;--text-muted:#c1d9e9;--border:rgba(169,228,255,.24);--border-strong:rgba(211,243,255,.52)}
+html,body{background:#153a5b!important;color:#f2fbff!important}
+body{background:radial-gradient(ellipse at 50% 0%,rgba(164,226,255,.24),transparent 55%),radial-gradient(ellipse at 8% 38%,rgba(130,178,242,.20),transparent 46%),radial-gradient(ellipse at 94% 68%,rgba(205,186,255,.18),transparent 44%),linear-gradient(145deg,#17466a 0%,#173a61 42%,#282d62 100%)!important}
+.app-header,.bottom-dock{background:rgba(21,57,89,.76)!important;border-color:rgba(177,229,255,.32)!important;box-shadow:0 12px 36px rgba(7,28,55,.18)!important}
+.portal-hero,.card,.journey-stop-card,.source-card,.control-box,.ana-card,.gem-tile{background:linear-gradient(145deg,rgba(48,104,143,.70),rgba(26,58,101,.82))!important;border-color:rgba(176,229,255,.29)!important;box-shadow:0 14px 42px rgba(7,30,58,.20),inset 0 1px rgba(255,255,255,.10)!important}
+.portal-hero{background:radial-gradient(ellipse at 52% 10%,rgba(208,240,255,.26),transparent 56%),linear-gradient(145deg,rgba(47,103,145,.72),rgba(37,51,103,.76))!important}
+.btn-primary{background:linear-gradient(115deg,#f8f1df 0%,#bdeeff 48%,#d9c9ff 100%)!important;color:#173650!important;border-color:rgba(255,255,255,.88)!important;box-shadow:0 10px 28px rgba(139,213,249,.22)!important}
+.btn-ghost{background:rgba(213,242,255,.10)!important;color:#f2fbff!important}
+#view-journeys .home-portal-tool{background:linear-gradient(145deg,rgba(45,99,143,.60),rgba(27,55,98,.66))!important;border-color:rgba(183,231,255,.32)!important}
+#view-journeys .home-portal-title{color:#f5fcff!important;text-shadow:0 0 18px rgba(158,230,255,.22)}
+#view-journeys .home-portal-tool-wide{border-color:rgba(210,221,255,.48)!important;background:linear-gradient(145deg,rgba(74,113,157,.60),rgba(61,66,129,.66))!important}
+#view-journeys .home-sacred-mandala{filter:drop-shadow(0 0 12px rgba(171,232,255,.25))}
+
+/* Horizontal route: whole medallions and readable journey names on one continuous track. */
+#view-paths .pilgrim-map{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:18px!important;width:100%!important;max-width:none!important;min-height:360px!important;height:auto!important;padding:24px 8px 36px!important;margin:0 0 30px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;scroll-padding-inline:16px;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:rgba(195,231,255,.4) transparent;direction:rtl;isolation:isolate;border-radius:22px;background:radial-gradient(ellipse at 50% 48%,rgba(179,221,255,.09),transparent 68%)}
+#view-paths .pilgrim-map:before{display:none!important;content:none!important}
+#view-paths .pilgrim-route-art{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;max-width:none!important;z-index:0!important;opacity:.70!important;pointer-events:none!important;overflow:visible!important}
+#view-paths .journey-stop{display:flex!important;flex:0 0 clamp(220px,24vw,270px)!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;grid-template-columns:none!important;grid-template-rows:none!important;gap:12px!important;min-height:0!important;height:auto!important;padding:4px 5px 12px!important;scroll-snap-align:center;z-index:1;text-align:center}
+#view-paths .journey-stop-card,#view-paths .journey-stop.is-alt .journey-stop-card{order:2!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;min-height:215px!important;padding:14px 14px 13px!important;text-align:right!important;border-radius:18px!important;background:linear-gradient(150deg,rgba(44,91,132,.70),rgba(28,53,96,.76))!important;border-color:rgba(164,224,255,.34)!important;box-shadow:0 13px 30px rgba(8,29,58,.20),inset 0 1px rgba(255,255,255,.1)!important}
+#view-paths .journey-stop-card:before{display:none!important}
+#view-paths .journey-stop-card h3{font-size:1.08rem!important;color:#f6fcff!important}
+#view-paths .journey-stop-source{color:rgba(216,238,250,.76)!important}
+#view-paths .journey-stop-verse{color:rgba(245,251,255,.88)!important}
+#view-paths .journey-medallion,#view-paths .journey-stop.is-alt .journey-medallion{order:1!important;grid-column:auto!important;grid-row:auto!important;flex:0 0 auto!important;position:relative!important;width:88px!important;height:88px!important;justify-self:auto!important;margin:0 auto!important;border:1px solid rgba(197,239,255,.78)!important;background:radial-gradient(circle at 50% 35%,rgba(234,251,255,.30),rgba(53,103,150,.72) 68%,rgba(31,50,99,.90))!important;box-shadow:0 0 0 6px rgba(168,225,255,.055),0 0 34px rgba(116,207,249,.30),inset 0 0 20px rgba(231,249,255,.16)!important}
+#view-paths .journey-medallion-canvas{width:100%!important;height:100%!important;display:block!important;opacity:1!important;visibility:visible!important;filter:drop-shadow(0 0 7px rgba(161,231,255,.6))!important}
+#view-paths .journey-medallion span{background:linear-gradient(145deg,#f5fcff,#b9eaff)!important;color:#143b5d!important;border-color:#f8fdff!important}
+#view-paths .journey-stop-open{color:#123d5c!important;background:linear-gradient(110deg,#e8faff,#d4d0ff)!important;border-color:rgba(255,255,255,.85)!important}
+#view-paths .route-intro-line{color:rgba(226,245,255,.86)!important}
+
+/* Vision in the meditation stage: geometric field, vertical breath gauge and timer only. */
+#stageOverlay.open.vision-mode.breath-vision-mode .stage-frequency-rail{display:none!important;visibility:hidden!important;opacity:0!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .stage-breath-rail{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:34!important;top:calc(104px + var(--safe-top))!important;bottom:calc(154px + var(--safe-bottom))!important;right:max(9px,var(--safe-right))!important;width:76px!important;padding:9px 6px!important;border:1px solid rgba(190,236,255,.34)!important;border-radius:22px!important;background:linear-gradient(180deg,rgba(36,93,134,.54),rgba(28,59,107,.48))!important;box-shadow:0 12px 32px rgba(0,19,48,.20),inset 0 1px rgba(255,255,255,.12)!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .stage-breath-rail .rail-close{display:none!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .breath-gauge-trigger{justify-content:flex-start!important;gap:8px!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .breath-orbit{width:46px!important;height:auto!important;min-height:142px!important;flex:1 1 auto!important;border-color:rgba(195,239,255,.62)!important;box-shadow:0 0 20px rgba(130,219,255,.24),inset 0 0 20px rgba(202,243,255,.10)!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .breath-phase-name{color:#f4fcff!important;text-shadow:0 0 12px rgba(133,220,255,.48)!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .breath-instruction{display:none!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .breath-stats{font-size:.54rem!important;color:rgba(225,244,255,.86)!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .breath-coupling-toggle{display:block!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .stage-title-pill{background:rgba(41,85,124,.52)!important;border-color:rgba(189,235,255,.26)!important}
+#stageOverlay.open.vision-mode.breath-vision-mode #stageTitleText{color:#f4fcff!important}
+#stageOverlay.open.vision-mode.breath-vision-mode #stageStepBadge{display:none!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .stage-guidance-toggle,#stageOverlay.open.vision-mode.breath-vision-mode .stage-more-toggle,#stageOverlay.open.vision-mode.breath-vision-mode .stage-frequency-toggle{display:none!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .stage-view-switch{display:flex!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .stage-bottom-dock .contemplation-reading,#stageOverlay.open.vision-mode.breath-vision-mode .stage-bottom-dock .stage-transport,#stageOverlay.open.vision-mode.breath-vision-mode .stage-bottom-dock .stage-motion-row{display:none!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .stage-bottom-dock{width:min(490px,calc(100vw - 104px))!important;left:50%!important;bottom:calc(10px + var(--safe-bottom))!important;z-index:28!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .stage-bottom-dock .contemplation-card{padding:8px 10px!important;background:rgba(30,77,117,.54)!important;border-color:rgba(195,236,255,.24)!important;max-height:none!important;overflow:visible!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .meditation-controlbar{display:flex!important;justify-content:center!important;gap:8px!important;flex-wrap:wrap!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .meditation-controlbar select{max-width:92px!important}
+#stageOverlay.open.vision-mode.breath-vision-mode #guidedFilmHud{display:none!important}
+.breath-coupling-toggle{display:none;min-height:30px;width:100%;padding:5px 4px;margin-top:4px;border:1px solid rgba(184,232,255,.34);border-radius:999px;background:rgba(169,228,255,.10);color:#effbff;font:600 .58rem 'Heebo',sans-serif;cursor:pointer;white-space:normal;line-height:1.2}
+.breath-coupling-toggle[aria-pressed="true"]{background:linear-gradient(130deg,rgba(142,223,255,.24),rgba(214,205,255,.18));border-color:rgba(222,247,255,.62);box-shadow:0 0 16px rgba(121,216,255,.16)}
+#stageOverlay.open.vision-mode.breath-vision-mode #guidedSceneCanvas{filter:drop-shadow(0 0 18px rgba(151,231,255,.22))!important}
+
+/* Independent cinematic experience. No voice-over, no station list, no old meditation HUD. */
+body.cinematic-film-open{overflow:hidden!important;overscroll-behavior:none}
+#cinematicFilmOverlay[hidden]{display:none!important}
+#cinematicFilmOverlay{position:fixed;inset:0;width:100vw;height:100dvh;z-index:5000;display:none;overflow:hidden;isolation:isolate;background:#163e66;color:#f5fcff;user-select:none;-webkit-user-select:none}
+#cinematicFilmOverlay.open{display:block}
+#cinematicFilmOverlay:before,#cinematicFilmOverlay:after{content:"";position:absolute;inset:-12%;pointer-events:none;z-index:0}
+#cinematicFilmOverlay:before{background:radial-gradient(ellipse 43% 36% at 51% 42%,rgba(241,252,255,.27),transparent 78%),radial-gradient(ellipse 44% 50% at 13% 65%,rgba(163,174,255,.20),transparent 82%),radial-gradient(ellipse 38% 48% at 89% 20%,rgba(111,223,255,.20),transparent 83%);filter:blur(18px)}
+#cinematicFilmOverlay:after{background:radial-gradient(ellipse 76% 34% at 50% 100%,rgba(240,211,167,.17),transparent 82%),linear-gradient(180deg,rgba(13,40,73,.03),rgba(21,34,80,.24));mix-blend-mode:screen}
+.cinematic-film-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.cinematic-film-geometry{z-index:2;opacity:0;transition:opacity 1.8s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 26px rgba(158,227,255,.18))}
+.cinematic-film-geometry.is-current{opacity:1}
+#cinematicFilmParticles{z-index:3;opacity:.82}
+.cinematic-film-top{position:absolute;z-index:10;top:calc(14px + env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.cinematic-film-brand,.cinematic-film-clock{pointer-events:auto;padding:8px 14px;border:1px solid rgba(206,240,255,.32);border-radius:999px;background:rgba(27,72,112,.32);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(6,25,57,.12)}
+.cinematic-film-brand{font:600 .78rem 'Heebo',sans-serif;letter-spacing:.12em;color:#f5fcff}
+.cinematic-film-clock{font:600 .76rem 'Heebo',sans-serif;color:#ecfaff;font-variant-numeric:tabular-nums;direction:ltr}
+.cinematic-film-controls{position:absolute;z-index:12;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(570px,calc(100vw - 24px));display:flex;flex-direction:column;align-items:center;gap:10px;padding:13px 15px 12px;border:1px solid rgba(205,239,255,.30);border-radius:24px;background:linear-gradient(145deg,rgba(30,78,117,.60),rgba(34,53,103,.55));backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);box-shadow:0 18px 54px rgba(5,24,53,.20),inset 0 1px rgba(255,255,255,.12)}
+.cinematic-film-progress{width:100%;height:3px;border-radius:999px;overflow:hidden;background:rgba(231,248,255,.20)}
+.cinematic-film-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a8eaff,#f6faff,#ead4ff);box-shadow:0 0 14px rgba(190,238,255,.78);transition:width .18s linear}
+.cinematic-film-actions{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.cinematic-film-actions button{min-height:39px;padding:7px 15px;border:1px solid rgba(208,241,255,.38);border-radius:999px;background:rgba(208,240,255,.12);color:#f4fcff;font:600 .77rem 'Heebo',sans-serif;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.cinematic-film-actions button:hover{background:rgba(218,244,255,.22);transform:translateY(-1px)}
+.cinematic-film-actions .primary{background:linear-gradient(115deg,#f8f4e6,#bcecff 56%,#d8ccff);color:#173e60;border-color:rgba(255,255,255,.82)}
+.cinematic-film-audio{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;color:rgba(236,249,255,.88);font-size:.69rem}
+.cinematic-film-audio input{width:min(150px,35vw);accent-color:#b9efff}
+.cinematic-film-audio button{padding:5px 12px;min-height:31px}
+#cinematicFilmCompletion{position:absolute;z-index:11;left:50%;top:50%;transform:translate(-50%,-50%);padding:13px 21px;border:1px solid rgba(224,246,255,.48);border-radius:999px;background:rgba(39,88,126,.45);backdrop-filter:blur(14px);color:#fff;font:600 1rem 'Frank Ruhl Libre',serif;text-align:center;text-shadow:0 0 15px rgba(170,230,255,.48)}
+#cinematicFilmCompletion[hidden]{display:none!important}
+@media(max-width:540px){
+ #view-paths .pilgrim-map{gap:12px!important;min-height:330px!important;padding:18px 4px 30px!important}
+ #view-paths .journey-stop{flex-basis:clamp(205px,72vw,245px)!important}
+ #view-paths .journey-medallion{width:78px!important;height:78px!important}
+ #stageOverlay.open.vision-mode.breath-vision-mode .stage-breath-rail{right:max(4px,var(--safe-right))!important;width:65px!important;top:calc(90px + var(--safe-top))!important;bottom:calc(146px + var(--safe-bottom))!important}
+ #stageOverlay.open.vision-mode.breath-vision-mode .breath-orbit{width:39px!important;min-height:118px!important}
+ #stageOverlay.open.vision-mode.breath-vision-mode .stage-bottom-dock{width:calc(100vw - 84px)!important;left:calc(50% - 7px)!important}
+ #stageOverlay.open.vision-mode.breath-vision-mode .meditation-controlbar{gap:5px!important}
+ #stageOverlay.open.vision-mode.breath-vision-mode .meditation-controlbar select{max-width:73px!important;font-size:.68rem!important}
+ .cinematic-film-controls{width:calc(100vw - 22px);bottom:calc(8px + env(safe-area-inset-bottom));padding:11px 10px 10px;border-radius:20px;gap:8px}
+ .cinematic-film-actions{gap:6px}.cinematic-film-actions button{padding:7px 12px;min-height:37px;font-size:.72rem}
+ .cinematic-film-audio{gap:8px}.cinematic-film-brand,.cinematic-film-clock{padding:7px 11px;font-size:.68rem}
+}
+@media(prefers-reduced-motion:reduce){.cinematic-film-geometry{transition:none!important}.cinematic-film-actions button{transition:none!important}.journey-stop,.journey-medallion{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<div id="cinematicFilmOverlay" role="dialog" aria-modal="true" aria-label="חזון — חוויה חזותית קבלית בת עשר דקות" aria-hidden="true" hidden>
+  <canvas id="cinematicFilmGeometryA" class="cinematic-film-canvas cinematic-film-geometry is-current" aria-hidden="true"></canvas>
+  <canvas id="cinematicFilmGeometryB" class="cinematic-film-canvas cinematic-film-geometry" aria-hidden="true"></canvas>
+  <canvas id="cinematicFilmParticles" class="cinematic-film-canvas" aria-hidden="true"></canvas>
+  <div class="cinematic-film-top"><div class="cinematic-film-brand">MERKAVAH · חָזוֹן</div><div class="cinematic-film-clock" id="cinematicFilmClock">00:00 / 10:00</div></div>
+  <div id="cinematicFilmCompletion" hidden>החזון הושלם · אפשר לשהות עוד רגע באור</div>
+  <div class="cinematic-film-controls" aria-label="בקרת החזון">
+    <div class="cinematic-film-progress" aria-hidden="true"><span id="cinematicFilmProgress"></span></div>
+    <div class="cinematic-film-actions"><button type="button" class="primary" id="btnCinematicFilmPause">השהה</button><button type="button" id="btnCinematicFilmRestart">התחל מחדש</button><button type="button" id="btnCinematicFilmExit">יציאה</button></div>
+    <div class="cinematic-film-audio"><button type="button" id="btnCinematicFilmSound" aria-pressed="false">♫ צליל כבוי</button><label for="cinematicFilmVolume">עוצמה</label><input id="cinematicFilmVolume" type="range" min="0" max="35" step="1" value="18"/><output id="cinematicFilmVolumeLabel">18%</output></div>
+  </div>
+</div>
+
+
+<style id="merkavah-heavenly-stage-background-fix">
+#stageOverlay.open.vision-mode.breath-vision-mode{
+ background:radial-gradient(ellipse 74% 54% at 50% 42%,rgba(185,232,255,.25),transparent 72%),radial-gradient(ellipse 44% 50% at 10% 70%,rgba(176,165,255,.23),transparent 80%),radial-gradient(ellipse 48% 43% at 90% 16%,rgba(110,220,244,.22),transparent 82%),linear-gradient(145deg,#28577c 0%,#203f70 52%,#343d78 100%)!important;
+}
+#stageOverlay.open.vision-mode.breath-vision-mode:before{opacity:.48!important;filter:blur(30px)!important;background:radial-gradient(ellipse 48% 34% at 50% 40%,rgba(227,248,255,.36),transparent 84%),radial-gradient(ellipse 36% 32% at 20% 74%,rgba(183,192,255,.22),transparent 82%)!important}
+#stageOverlay.open.vision-mode.breath-vision-mode:after{opacity:.32!important;filter:blur(24px)!important;background:radial-gradient(ellipse 42% 30% at 78% 22%,rgba(144,226,255,.20),transparent 82%),radial-gradient(ellipse 58% 34% at 48% 88%,rgba(241,222,186,.13),transparent 86%)!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .stage-topbar .stage-title-pill{background:rgba(47,91,129,.52)!important;box-shadow:0 8px 26px rgba(8,30,58,.12)!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .stage-breath-rail{background:linear-gradient(180deg,rgba(48,105,145,.56),rgba(45,77,131,.48))!important}
+#stageOverlay.open.vision-mode.breath-vision-mode .breath-coupling-toggle{font-size:.65rem!important;min-height:28px!important}
+@media(max-width:360px){#view-journeys .home-nav-tools{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}}
+</style>
+
+
+<style id="merkavah-breath-coupling-readout-rail-fix">
+#stageOverlay.open.vision-mode.breath-vision-mode #stageBreathRail .breath-coupled-readout{display:block;width:100%;margin:3px 0 1px;padding:4px 3px;border:1px solid rgba(190,235,255,.22);border-radius:10px;background:rgba(210,244,255,.07);box-shadow:inset 0 1px rgba(255,255,255,.08)}
+#stageOverlay.open.vision-mode.breath-vision-mode #stageBreathRail .breath-coupled-readout>div{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.52rem;line-height:1.25}
+#stageOverlay.open.vision-mode.breath-vision-mode #stageBreathRail .breath-coupled-readout>div span{text-align:center;font-size:.50rem;color:rgba(232,248,255,.78)}
+#stageOverlay.open.vision-mode.breath-vision-mode #stageBreathRail .breath-coupled-readout b{font-size:.65rem;color:#fff;font-variant-numeric:tabular-nums}
+#stageOverlay.open.vision-mode.breath-vision-mode #stageBreathRail .breath-coupled-track{display:block;height:4px;margin-top:4px;border-radius:99px;overflow:hidden;background:rgba(225,245,255,.18)}
+#stageOverlay.open.vision-mode.breath-vision-mode #stageBreathRail .breath-coupled-track em{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#95eaff,#fff4d8);box-shadow:0 0 8px rgba(160,231,255,.65)}
+</style>
+\n</body>
 </html>
