@@ -5918,6 +5918,19 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
   @keyframes merkavahDockArrival { from { opacity:.62; translate:0 7px; } to { opacity:1; translate:0 0; } }
   @media (prefers-reduced-motion: reduce) { #stageOverlay.open.station-arrival #stageCanvas, #stageOverlay.open.station-arrival .stage-title-pill, #stageOverlay.open.station-arrival .stage-bottom-dock { animation:none!important; } }
 </style>
+
+<style id="merkavah-breath-presets-and-clean-pulse-v2">
+#view-journeys .selected-journey-banner{flex-wrap:wrap!important;align-items:center!important;}
+.journey-breath-choice{display:flex;flex-direction:column;gap:4px;min-width:170px;max-width:230px;flex:1 1 170px;color:rgba(242,226,205,.78);font-size:.66rem;line-height:1.2;text-align:right;}
+.journey-breath-choice select{width:100%;min-height:34px;padding:5px 28px 5px 9px;border:1px solid rgba(223,205,175,.25);border-radius:10px;background:rgba(5,10,21,.72);color:#fff0d8;font:600 .72rem 'Heebo',sans-serif;outline:none;}
+.journey-breath-choice select:focus-visible{border-color:rgba(255,213,160,.72);box-shadow:0 0 0 2px rgba(255,194,126,.15);}
+@media(max-width:520px){#view-journeys .selected-journey-banner{gap:8px!important}.journey-breath-choice{flex:1 1 100%;max-width:none;order:3}.home-enter-btn{flex:0 0 auto}}
+/* In standard mode the canvas is never scaled or translated by the breathing clock. */
+#stageOverlay.open:not(.pure-mode) #stageCanvas{scale:1!important;}
+#stageOverlay.open.pure-mode #stageCanvas{transform-origin:center center;will-change:scale;}
+@media(prefers-reduced-motion:reduce){#stageOverlay.open.pure-mode #stageCanvas{will-change:auto;}}
+</style>
+
 </head>
 <body class="merkavah-intro-active">
   <div id="merkavahIntro" class="merkavah-intro" role="dialog" aria-modal="true" aria-label="פתיחת היכל המרכבה">
@@ -6050,7 +6063,8 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
                 <small>המסע שלך</small>
                 <strong id="heroSelectedTitle">1. מסע המרכבה — חזון יחזקאל</strong>
               </div>
-              <button type="button" class="home-enter-btn" id="btnEnterSelectedJourney">כניסה ✧</button>
+              <label class="journey-breath-choice" for="journeyBreathPreset"><span>קצב נשימה למסע</span><select id="journeyBreathPreset" aria-label="בחירת קצב נשימה לפני המסע"><option value="coherent">קצב רך · 4 שאיפה / 6 נשיפה</option><option value="symmetric">איזון · 5 / 5</option><option value="box">ריבוע · 4 / 4 / 4 / 4</option><option value="triangle">משולש · 4 / 4 / 4</option><option value="calming">נשיפה ארוכה · 4 / 7</option><option value="478">4–7–8 · שאיפה, שהייה, נשיפה</option><option value="extended">הרפיה · 4 / 8</option><option value="wave">גל נשימה · 4 / 2 / 6 / 2</option><option value="pulse">מחזור עדין · 4 / 5</option><option value="natural">נשימה טבעית</option></select></label>
+              <button type="button" class="home-enter-btn" id="btnEnterSelectedJourney">כניסה</button>
             </div>
           </div>
 
@@ -7186,7 +7200,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
 
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
           <input type="text" id="inpGematria" value="אחד" aria-label="הקלד מילה, פסוק או צירוף אותיות בעברית לחישוב גימטריה" placeholder="הקלד מילה, פסוק או צירוף אותיות בעברית..." style="flex:1; min-width:220px;" />
-          <button type="button" class="btn btn-primary" id="btnProjectLetters">הקרן אותיות לגאומטריה ↖</button>
+          <button type="button" class="btn btn-primary" id="btnProjectLetters">הקרן אותיות לגאומטריה </button>
         </div>
 
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
@@ -7283,7 +7297,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
         </div>
         <div id="231LetterGrid" class="letter-pair-grid" aria-label="בחירת אותיות לשער רל״א"></div>
         <div class="gate-pair-readout" id="gatePairReadout" aria-live="polite">בחר אות ראשונה ואז אות שנייה.</div>
-        <div class="portal-actions"><button type="button" class="btn btn-primary" id="btnOpen231Pair" disabled>הקרן את השער לגאומטריה ↖</button><button type="button" class="btn btn-ghost btn-sm" id="btnReset231Pair">נקה בחירה</button></div>
+        <div class="portal-actions"><button type="button" class="btn btn-primary" id="btnOpen231Pair" disabled>הקרן את השער לגאומטריה </button><button type="button" class="btn btn-ghost btn-sm" id="btnReset231Pair">נקה בחירה</button></div>
         <p class="lab-method-note">הסדנה מציגה זוגות אותיות וכיווניות בלבד. היא אינה ממציאה פירוש מילוני או משמעות רוחנית לכל אחד מ־231 הצירופים.</p>
         </div>
       </details>
@@ -7297,7 +7311,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
             <h2>הֵיכַל הַגֵּאוֹמֶטְרְיָה הַמְּקֻדֶּשֶׁת — תְּצוּגָה חַיָּה וּמְמֻרְכֶּזֶת</h2>
             <p>21 מבנים גאומטריים · סובב בתלת־ממד באמצעות גרירה או פתח למסך התבוננות מלא</p>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="btnOpenSandboxStage">פתח גאומטריה זו במסך מלא ↖</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenSandboxStage">פתח גאומטריה זו במסך מלא </button>
         </div>
 
         <div class="sandbox-wrap">
@@ -7454,7 +7468,11 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
               <option value="coherent">קצב רך · 4 שאיפה / 6 נשיפה</option>
               <option value="symmetric">איזון · 5 שאיפה / 5 נשיפה</option>
               <option value="box">ריבוע נשימה · 4-4-4-4</option>
+              <option value="triangle">נשימת משולש · 4-4-4</option>
+              <option value="478">נשימת 4-7-8</option>
               <option value="calming">נשיפה ממושכת · 4-7</option>
+              <option value="extended">הרפיה עמוקה · 4-8</option>
+              <option value="wave">גל נשימה · 4-2-6-2</option>
               <option value="pulse">מחזור עדין · 4-5</option>
             </select>
           </div>
@@ -7471,7 +7489,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
         </div>
 
         <button type="button" class="btn btn-primary" id="btnStartFreeMeditation" style="width:100%; margin-top:8px;">
-          התחל מדיטציה חופשית במסך מלא ↖
+          התחל מדיטציה חופשית במסך מלא 
         </button>
       </div>
     </section>
@@ -7605,12 +7623,16 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
       <div class="breath-pattern-menu" id="breathPatternMenu" hidden>
         <div class="breath-menu-title">תבנית נשימה</div>
         <div class="breath-menu-note">הנחיה עדינה בלבד: אין לאלץ שאיפה, נשיפה או עצירות. אם יש אי־נוחות, חזור לנשימה טבעית.</div>
-        <button type="button" data-breath-mode="natural">נשימה חופשית <small>ללא ספירה; הגל הוא רמז בלבד</small></button>
         <button type="button" data-breath-mode="coherent" class="active">קצב רך <small>שאיפה 4 שנ׳ · נשיפה 6 שנ׳</small></button>
-        <button type="button" data-breath-mode="symmetric">איזון סימטרי <small>5.5 · 5.5</small></button>
-        <button type="button" data-breath-mode="box">ריבוע נשימה <small>4 · 4 · 4 · 4 · כולל שהיות</small></button>
-        <button type="button" data-breath-mode="calming">נשיפה ממושכת <small>4 · 7 · ללא עצירת אוויר</small></button>
-        <button type="button" data-breath-mode="pulse">מחזור עדין <small>4 · 5 · ללא עצירות</small></button>
+        <button type="button" data-breath-mode="symmetric">איזון סימטרי <small>שאיפה 5 · נשיפה 5</small></button>
+        <button type="button" data-breath-mode="box">ריבוע נשימה <small>שאיפה · שהייה · נשיפה · מנוחה</small></button>
+        <button type="button" data-breath-mode="triangle">נשימת משולש <small>שאיפה 4 · שהייה 4 · נשיפה 4</small></button>
+        <button type="button" data-breath-mode="478">נשימת 4–7–8 <small>שאיפה 4 · שהייה 7 · נשיפה 8</small></button>
+        <button type="button" data-breath-mode="calming">נשיפה ממושכת <small>שאיפה 4 · נשיפה 7</small></button>
+        <button type="button" data-breath-mode="extended">הרפיה עמוקה <small>שאיפה 4 · נשיפה 8</small></button>
+        <button type="button" data-breath-mode="wave">גל נשימה <small>שאיפה 4 · שהייה 2 · נשיפה 6 · מנוחה 2</small></button>
+        <button type="button" data-breath-mode="pulse">מחזור עדין <small>שאיפה 4 · נשיפה 5</small></button>
+        <button type="button" data-breath-mode="natural">נשימה טבעית <small>ללא ספירה או קצב מוכתב</small></button>
       </div>
     </aside>
 
@@ -7712,7 +7734,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
       <div class="stage-transport">
         <button type="button" class="btn btn-ghost btn-sm" id="btnPrevStation">הקודם</button>
         <div class="stage-dots" id="stageDots"></div>
-        <button type="button" class="btn btn-primary btn-sm" id="btnNextStation">השער הבא ↖</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnNextStation">השער הבא </button>
       </div>
     </div>
 
@@ -8825,6 +8847,19 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
     ] },
     pulse: { name: 'מחזור עדין · 4 / 5', bpm: 6.67, cycleSec: 9, phases: [
       { label: 'שאיפה', sec: 4, fill: [0, 1] }, { label: 'נשיפה', sec: 5, fill: [1, 0] }
+    ] },
+    triangle: { name: 'נשימת משולש · 4-4-4', bpm: 5.0, cycleSec: 12, phases: [
+      { label: 'שאיפה', sec: 4, fill: [0, 1] }, { label: 'שהייה', sec: 4, fill: [1, 1] }, { label: 'נשיפה', sec: 4, fill: [1, 0] }
+    ] },
+    '478': { name: 'נשימת 4-7-8', bpm: 3.16, cycleSec: 19, phases: [
+      { label: 'שאיפה', sec: 4, fill: [0, 1] }, { label: 'שהייה', sec: 7, fill: [1, 1] }, { label: 'נשיפה', sec: 8, fill: [1, 0] }
+    ] },
+    extended: { name: 'הרפיה · 4 / 8', bpm: 5.0, cycleSec: 12, phases: [
+      { label: 'שאיפה', sec: 4, fill: [0, 1] }, { label: 'נשיפה', sec: 8, fill: [1, 0] }
+    ] },
+    wave: { name: 'גל נשימה · 4-2-6-2', bpm: 4.29, cycleSec: 14, phases: [
+      { label: 'שאיפה', sec: 4, fill: [0, 1] }, { label: 'שהייה', sec: 2, fill: [1, 1] },
+      { label: 'נשיפה', sec: 6, fill: [1, 0] }, { label: 'מנוחה', sec: 2, fill: [0, 0] }
     ] }
   };
 
@@ -12340,12 +12375,18 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     const gateCount = Math.max(1, journey.stations.length);
     const duration = Math.max(1, state.meditationDurationSec || 600);
     const elapsed = Math.max(0, Math.min(duration, getMeditationElapsedSeconds(now)));
-    const secondsPerGate = duration / gateCount;
-    // Absolute elapsed time is the only clock source. Manual rail changes and
-    // animation state cannot shift the 10-minute gate schedule.
-    const nextIndex = Math.min(gateCount - 1, Math.floor((elapsed + 0.001) / secondsPerGate));
+    const anchorElapsed = Math.max(0, Math.min(duration, Number(state.journeyGateAnchorElapsedSec) || 0));
+    const anchorIndex = Math.max(0, Math.min(gateCount - 1, Number(state.journeyGateAnchorIndex) || 0));
+    const remainingGates = Math.max(1, gateCount - anchorIndex);
+    const remainingTime = Math.max(0, duration - anchorElapsed);
+    const secondsPerGate = remainingTime / remainingGates;
+    const elapsedSinceAnchor = Math.max(0, elapsed - anchorElapsed);
+    const advanced = secondsPerGate > 0 ? Math.floor((elapsedSinceAnchor + 0.001) / secondsPerGate) : remainingGates;
+    const nextIndex = Math.min(gateCount - 1, anchorIndex + advanced);
     if (nextIndex !== state.currentStationIdx) {
       state.currentStationIdx = nextIndex;
+      state.journeyGateAnchorElapsedSec = elapsed;
+      state.journeyGateAnchorIndex = nextIndex;
       state.manualFrequencyChoice = false;
       state.manualBinauralChoice = false;
       syncStageUI();
@@ -12376,14 +12417,6 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
         }
       }
       if (state.stageMode === 'journey') {
-        // Journeys always need a paced, visible inhale/exhale envelope.
-        // Free breathing has no measured signal, so use the default guided 4/6 rhythm.
-        if ((BREATH_PATTERNS[state.breathMode] || BREATH_PATTERNS.coherent).free) {
-          state.breathMode = 'coherent';
-          $('breathPatternMenu')?.querySelectorAll('[data-breath-mode]').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.breathMode === 'coherent');
-          });
-        }
         if (getMeditationElapsedSeconds(now) <= 0.001) {
           state.currentStationIdx = 0;
           state.journeyGateAnchorElapsedSec = 0;
@@ -13319,6 +13352,19 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
       });
     });
 
+    $('journeyBreathPreset')?.addEventListener('change', () => {
+      state.breathMode = $('journeyBreathPreset').value;
+      state.breathPhaseOriginSec = 0;
+      $('freeBreathSelect') && ($('freeBreathSelect').value = state.breathMode);
+      $('breathPatternMenu')?.querySelectorAll('[data-breath-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.breathMode === state.breathMode));
+      updateBreathBar(performance.now());
+    });
+    $('freeBreathSelect')?.addEventListener('change', () => {
+      state.breathMode = $('freeBreathSelect').value;
+      if ($('journeyBreathPreset')) $('journeyBreathPreset').value = state.breathMode;
+      $('breathPatternMenu')?.querySelectorAll('[data-breath-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.breathMode === state.breathMode));
+    });
+
     $('btnStartFreeMeditation').addEventListener('click', () => {
       state.breathMode = $('freeBreathSelect').value;
       state.breathPhaseOriginSec = 0;
@@ -13365,6 +13411,9 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
 
     state.stageMode = 'journey';
     state.selectedJourneyIdx = journeyIdx;
+    if ($('journeyBreathPreset')) $('journeyBreathPreset').value = state.breathMode;
+    if ($('freeBreathSelect')) $('freeBreathSelect').value = state.breathMode;
+    $('breathPatternMenu')?.querySelectorAll('[data-breath-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.breathMode === state.breathMode));
     state.currentStationIdx = stationIdx;
     const j = JOURNEYS[journeyIdx];
     state.manualFrequencyChoice = false;
@@ -13537,6 +13586,12 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     if (state.pureMode) {
       setStageRail('frequency', state.purePreviousFrequencyVisible !== false);
       setStageRail('breath', state.purePreviousBreathVisible !== false);
+      const cleanCanvas = $('stageCanvas');
+      if (cleanCanvas) {
+        ['position','left','right','top','bottom','width','height','max-width','transform','transform-origin','margin'].forEach(property => cleanCanvas.style.removeProperty(property));
+        cleanCanvas.style.scale = '1';
+      }
+      state.pureCanvasBox = null;
       state.pureMode = false;
       audioEngine.setBreathEnvelope(1, false);
     }
@@ -13645,20 +13700,21 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     const dotsEl = $('stageDots');
     if (isJourney) {
       $('btnPrevStation').style.visibility = state.currentStationIdx > 0 ? 'visible' : 'hidden';
-      $('btnNextStation').textContent = state.currentStationIdx < j.stations.length - 1 ? 'השער הבא ↖' : 'סיום המסע ✓';
+      $('btnNextStation').textContent = state.currentStationIdx < j.stations.length - 1 ? 'השער הבא ' : 'סיום המסע ✓';
       dotsEl.innerHTML = j.stations.map((_, i) =>
         `<button type="button" class="stage-dot${i === state.currentStationIdx ? ' active' : ''}" data-dot="${i}" aria-label="שער ${i + 1}"></button>`
       ).join('');
       dotsEl.querySelectorAll('[data-dot]').forEach(dot => {
         dot.addEventListener('click', () => {
-          state.currentStationIdx = Number(dot.dataset.dot);
-          if (state.meditationRunning && state.stageMode === 'journey') {
-            state.journeyGateAnchorElapsedSec = getMeditationElapsedSeconds(performance.now());
-            state.journeyGateAnchorIndex = state.currentStationIdx;
-          }
+          const targetIndex = Number(dot.dataset.dot);
+          const elapsed = getMeditationElapsedSeconds(performance.now());
+          state.journeyGateAnchorElapsedSec = elapsed;
+          state.journeyGateAnchorIndex = targetIndex;
+          state.currentStationIdx = targetIndex;
           state.manualFrequencyChoice = false;
           state.manualBinauralChoice = false;
           syncStageUI();
+          paintMeditationTimer(performance.now());
         });
       });
     } else {
@@ -13840,30 +13896,24 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
           ? `${phasePrefix}<span class="breath-arrow breath-arrow-hold" aria-hidden="true">↔</span><span>שהייה</span>`
           : phaseLabel;
     phaseEl.dataset.phase = phaseKind;
-    // One source of truth drives the breath gauge, sound envelope and the geometry.
-    // In a journey, the whole sacred construction expands during inhale and contracts
-    // during exhale; the pulse is centred on the measured geometry centre, not the screen.
-    // This remains active in both standard and clean layouts, regardless of rail visibility.
+    // The breath clock and sound remain synchronized in the regular stage.
+    // Geometry scaling is deliberately restricted to clean mode only: in the
+    // standard view the sacred construction must stay completely stationary.
     const breathCouplingActive = Boolean(state.stageOpen && state.meditationRunning && !state.meditationCompleted && !state.journeyFinished && !freeBreathing);
+    const geometryPulseActive = Boolean(breathCouplingActive && state.pureMode);
     const stageCanvas = $('stageCanvas');
-    if (breathCouplingActive) {
-      $('stageOverlay')?.style.setProperty('--breath-power', String(level));
-      const smoothLevel = level * level * (3 - 2 * level);
-      const reducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
-      const pulseRange = reducedMotion ? 0.024 : 0.068;
-      const geometryScale = 1 - pulseRange / 2 + smoothLevel * pulseRange;
-      if (stageCanvas) {
-        const center = String(stageCanvas.dataset.geometryCenter || '').split(',').map(Number);
-        if (center.length === 2 && center.every(Number.isFinite)) {
-          stageCanvas.style.transformOrigin = `${center[0]}px ${center[1]}px`;
-        }
+    if (breathCouplingActive) $('stageOverlay')?.style.setProperty('--breath-power', String(level));
+    else $('stageOverlay')?.style.removeProperty('--breath-power');
+    if (stageCanvas) {
+      if (geometryPulseActive) {
+        const smoothLevel = level * level * (3 - 2 * level);
+        const reducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+        const pulseRange = reducedMotion ? 0.035 : 0.11;
+        const geometryScale = 1 + (smoothLevel - 0.5) * pulseRange;
         stageCanvas.style.scale = geometryScale.toFixed(4);
         stageCanvas.dataset.breathPulse = phaseKind;
         stageCanvas.dataset.breathScale = geometryScale.toFixed(4);
-      }
-    } else {
-      $('stageOverlay')?.style.removeProperty('--breath-power');
-      if (stageCanvas) {
+      } else {
         stageCanvas.style.scale = '1';
         stageCanvas.dataset.breathPulse = 'idle';
         stageCanvas.dataset.breathScale = '1';
@@ -15085,7 +15135,6 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
         }
         if ($('stageMoreMenu')) $('stageMoreMenu').hidden = true;
         if ($('btnStageMore')) $('btnStageMore').setAttribute('aria-expanded', 'false');
-        state.breathMode = 'coherent';
         setStageRail('frequency', false);
         setStageRail('breath', true);
         // Opening the clean view only changes presentation. Start the journey
@@ -15094,6 +15143,7 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
         const canvas = $('stageCanvas');
         // Release the temporary frozen box; normal responsive stage CSS takes over again.
         ['position','left','right','top','bottom','width','height','max-width','transform','transform-origin','margin'].forEach(property => canvas.style.removeProperty(property));
+        canvas.style.scale = '1';
         state.pureCanvasBox = null;
         setStageRail('frequency', state.purePreviousFrequencyVisible !== false);
         setStageRail('breath', state.purePreviousBreathVisible !== false);
@@ -15110,6 +15160,7 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
       $('stageOverlay').classList.remove('pure-mode');
       const canvas = $('stageCanvas');
       ['position','left','right','top','bottom','width','height','max-width','transform','transform-origin','margin'].forEach(property => canvas.style.removeProperty(property));
+      canvas.style.scale = '1';
       state.pureCanvasBox = null;
       $('btnStagePure').setAttribute('aria-pressed', 'false');
       setStageRail('frequency', state.purePreviousFrequencyVisible !== false);
@@ -15216,6 +15267,8 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
         state.breathPhaseOriginSec = getMeditationElapsedSeconds(performance.now());
         state.breathCycles = 0;
         breathMenu.querySelectorAll('[data-breath-mode]').forEach(item => item.classList.toggle('active', item === btn));
+        if ($('journeyBreathPreset')) $('journeyBreathPreset').value = state.breathMode;
+        if ($('freeBreathSelect')) $('freeBreathSelect').value = state.breathMode;
         breathMenu.hidden = true;
         breathMenuBtn.setAttribute('aria-expanded', 'false');
         breathMenuBtn.querySelector('.breath-gauge-heading').textContent = 'נשימה';
@@ -15228,28 +15281,30 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
         breathMenuBtn.setAttribute('aria-expanded', 'false');
       }
     });
+    const moveToJourneyStation = index => {
+      if (state.stageMode !== 'journey') return;
+      const journey = JOURNEYS[state.selectedJourneyIdx] || JOURNEYS[0];
+      const target = Math.max(0, Math.min(journey.stations.length - 1, Number(index) || 0));
+      if (target === state.currentStationIdx) return;
+      // Manual navigation re-anchors only the station schedule, never the main timer.
+      const elapsed = getMeditationElapsedSeconds(performance.now());
+      state.journeyGateAnchorElapsedSec = elapsed;
+      state.journeyGateAnchorIndex = target;
+      state.currentStationIdx = target;
+      state.manualFrequencyChoice = false;
+      state.manualBinauralChoice = false;
+      syncStageUI();
+      paintMeditationTimer(performance.now());
+    };
     $('btnPrevStation').addEventListener('click', () => {
-      if (state.stageMode === 'journey' && state.currentStationIdx > 0) {
-        state.currentStationIdx--;
-        state.manualFrequencyChoice = false;
-        state.manualBinauralChoice = false;
-        syncStageUI();
-      }
+      if (state.stageMode === 'journey' && state.currentStationIdx > 0) moveToJourneyStation(state.currentStationIdx - 1);
     });
     $('btnNextStation').addEventListener('click', () => {
       if (state.stageMode === 'journey') {
         const j = JOURNEYS[state.selectedJourneyIdx];
-        if (state.currentStationIdx < j.stations.length - 1) {
-          state.currentStationIdx++;
-          state.manualFrequencyChoice = false;
-          state.manualBinauralChoice = false;
-          syncStageUI();
-        } else {
-          showJourneyCompletion(false);
-        }
-      } else {
-        closeStage();
-      }
+        if (state.currentStationIdx < j.stations.length - 1) moveToJourneyStation(state.currentStationIdx + 1);
+        else showJourneyCompletion(false);
+      } else closeStage();
     });
 
     // Keyboard ESC to exit stage
