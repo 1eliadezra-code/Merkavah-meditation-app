@@ -11763,26 +11763,90 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
         seal('מֶטָטְרוֹן',.70);break;
       }
       case 'menorah_psalm67_7': {
-        const baseY=cy+R*.70, topY=cy-R*.67;
-        line([cx-R*.38,baseY],[cx+R*.38,baseY],secondary,2.1,.95);
-        line([cx,baseY],[cx,topY],secondary,2.0,.95);
-        // Central branch is straight; three paired branches rise as graceful arcs.
-        for(let pair=1;pair<=3;pair++){
-          const spread=R*(.24+pair*.19), rise=R*(.14+pair*.13), y0=cy+R*(.23-pair*.13), y1=topY+R*.06;
-          [-1,1].forEach(side=>{
-            ctx.save();ctx.beginPath();ctx.moveTo(cx,y0);ctx.quadraticCurveTo(cx+side*spread*.28,cy-rise,cx+side*spread,y1);
-            ctx.strokeStyle=side===-1?primary:secondary;ctx.lineWidth=1.65;ctx.globalAlpha=.88;ctx.shadowColor=side===-1?primary:secondary;ctx.shadowBlur=5;ctx.stroke();ctx.restore();
+        // A seven-branched Menorah: one straight central shaft and three mirrored
+        // rising branches on each side. All seven cups share one level, with no
+        // nested semicircles or detached lamp markers.
+        const baseY = cy + R * .62;
+        const lampY = cy - R * .62;
+        const activeIndex = Math.max(0, Math.min(6, Number(state.currentStationIdx) || 0));
+        const branchX = [.34, .55, .76];
+        const branchStartY = [cy - R * .22, cy - R * .015, cy + R * .19];
+
+        // Warm, restrained aura behind the metalwork.
+        ctx.save();
+        const aura = ctx.createRadialGradient(cx, cy - R * .18, R * .06, cx, cy - R * .12, R * .94);
+        aura.addColorStop(0, 'rgba(255,218,158,.10)');
+        aura.addColorStop(.58, 'rgba(231,177,105,.035)');
+        aura.addColorStop(1, 'rgba(231,177,105,0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath(); ctx.ellipse(cx, cy - R * .10, R * .91, R * .79, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // Foot and stepped pedestal.
+        line([cx - R*.30, baseY], [cx + R*.30, baseY], secondary, 2.15, .96);
+        line([cx - R*.23, baseY + R*.055], [cx + R*.23, baseY + R*.055], primary, 1.65, .88);
+        line([cx - R*.15, baseY + R*.105], [cx + R*.15, baseY + R*.105], secondary, 1.35, .84);
+        line([cx - R*.055, baseY + R*.15], [cx + R*.055, baseY + R*.15], primary, 1.15, .8);
+
+        // Straight central stem to the middle lamp.
+        line([cx, baseY], [cx, lampY + R*.055], secondary, 2.05, .97);
+        line([cx - R*.035, cy + R*.48], [cx + R*.035, cy + R*.48], primary, 1.0, .48);
+
+        // Three curved branches per side. Their roots step downward along the stem;
+        // each branch rises smoothly to the shared lamp line.
+        branchX.forEach((spread, index) => {
+          [-1, 1].forEach(side => {
+            const sx = cx;
+            const sy = branchStartY[index];
+            const ex = cx + side * R * spread;
+            const ey = lampY + R*.055;
+            const c1x = cx + side * R * (spread * .12);
+            const c1y = sy - R * (.13 + index*.015);
+            const c2x = cx + side * R * (spread * .82);
+            const c2y = ey + R * (.22 + index*.025);
+            ctx.save();
+            ctx.beginPath(); ctx.moveTo(sx, sy); ctx.bezierCurveTo(c1x,c1y,c2x,c2y,ex,ey);
+            ctx.strokeStyle = side < 0 ? primary : secondary;
+            ctx.lineWidth = 1.85; ctx.globalAlpha = .94;
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            ctx.shadowColor = side < 0 ? primary : secondary; ctx.shadowBlur = 5;
+            ctx.stroke(); ctx.restore();
           });
-        }
-        const verseFocus=Math.max(0,Math.min(6,Number(state.currentStationIdx)||0));
-        for(let i=0;i<7;i++){
-          const x=cx+(i-3)*R*.19;const y=i===3?topY:topY+R*(.07+Math.abs(i-3)*.085);
-          const active=i===verseFocus;const color=active?'#fff2d2':(i%2?primary:secondary);
-          node([x,y],color,Math.max(3,R*(active?.028:.018)),`נר ${i+1}`,`נר ${i+1} מתוך שבעת קני המנורה.`);
-          // Small flame-shaped taper, not a circular halo.
-          ctx.save();ctx.beginPath();ctx.moveTo(x,y-4);ctx.quadraticCurveTo(x-5,y-12,x,y-17);ctx.quadraticCurveTo(x+5,y-11,x,y-4);ctx.strokeStyle=color;ctx.lineWidth=.9;ctx.globalAlpha=.8;ctx.stroke();ctx.restore();
-        }
-        seal('לַמְנַצֵּחַ',.56);break;
+        });
+
+        // Seven distinct cups and flames, precisely centred on the seven branch tips.
+        const lamps = [
+          {x:cx-R*.76,y:lampY+R*.055}, {x:cx-R*.55,y:lampY+R*.055},
+          {x:cx-R*.34,y:lampY+R*.055}, {x:cx,y:lampY+R*.055},
+          {x:cx+R*.34,y:lampY+R*.055}, {x:cx+R*.55,y:lampY+R*.055},
+          {x:cx+R*.76,y:lampY+R*.055}
+        ];
+        lamps.forEach((p, index) => {
+          const active = index === activeIndex;
+          const color = active ? '#fff5d8' : (index % 2 ? primary : secondary);
+          const cupW = R * .052, cupH = R * .042;
+          ctx.save();
+          // Cup rim and shallow bowl.
+          ctx.beginPath(); ctx.moveTo(p.x-cupW, p.y+R*.012); ctx.lineTo(p.x+cupW, p.y+R*.012);
+          ctx.moveTo(p.x-cupW*.78, p.y+R*.014); ctx.quadraticCurveTo(p.x, p.y+R*.014+cupH, p.x+cupW*.78, p.y+R*.014);
+          ctx.strokeStyle = color; ctx.lineWidth = active ? 1.5 : 1.1; ctx.globalAlpha = active ? .98 : .82;
+          ctx.lineCap = 'round'; ctx.shadowColor = color; ctx.shadowBlur = active ? 9 : 4; ctx.stroke();
+          // A fine neck joins each cup to its branch endpoint.
+          ctx.beginPath(); ctx.moveTo(p.x,p.y-R*.008); ctx.lineTo(p.x,p.y+R*.014);
+          ctx.lineWidth = 1; ctx.stroke();
+          // Flame: a slim, upright almond shape, not a dot or detached halo.
+          ctx.beginPath(); ctx.moveTo(p.x,p.y-R*.015);
+          ctx.bezierCurveTo(p.x-R*.027,p.y-R*.068,p.x-R*.006,p.y-R*.105,p.x,p.y-R*.132);
+          ctx.bezierCurveTo(p.x+R*.009,p.y-R*.096,p.x+R*.031,p.y-R*.060,p.x,p.y-R*.015);
+          ctx.closePath(); ctx.fillStyle = active ? '#fff0bf' : '#ffc879';
+          ctx.globalAlpha = active ? .92 : .72; ctx.shadowColor = '#ffb85f'; ctx.shadowBlur = active ? 14 : 8; ctx.fill();
+          ctx.restore();
+          node([p.x,p.y], color, Math.max(2.6,R*(active?.016:.012)), `נר ${index+1}`, `נר ${index+1} מתוך שבעת הקנים; מוקד ההתבוננות בפסוק ${index+2} במזמור ס״ז.`);
+        });
+
+        // The title belongs below the base, never across the body of the Menorah.
+        heb('לַמְנַצֵּחַ', cx, baseY + R*.205, Math.max(10, R*.060), secondary, .84);
+        break;
       }
       case 'yhvh_tetraktys': {
         const chars=['י','י','ה','י','ה','ו','י','ה','ו','ה'];let k=0;const rows=[];
@@ -12337,7 +12401,12 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
     // cube and wheel constructions can cross the phone edges. The cap is applied
     // after the breath scale, so even the largest inhale stays inside the screen.
     if (isStage && !visionMode) {
-      const maxVisibleRadius = Math.min(safeArtworkWidth * .445, usableH * (stagePureMode ? .43 : .405));
+      // Psalm 67's seven-branched Menorah has a compact, vertical silhouette.
+      // Give it a slightly wider share of the central safe corridor while keeping
+      // both rails clear; this is a uniform radius change, never a non-uniform stretch.
+      const isPsalm67Menorah = geomType === 'menorah_psalm67_7' || geomType === 'menorah_67';
+      const widthFit = isPsalm67Menorah ? .49 : .445;
+      const maxVisibleRadius = Math.min(safeArtworkWidth * widthFit, usableH * (stagePureMode ? .43 : .405));
       R = Math.min(R, maxVisibleRadius);
       canvas.dataset.geometryMaxRadius = maxVisibleRadius.toFixed(2);
     }
@@ -12871,41 +12940,48 @@ function drawPreciseGeometrySpec(ctx, geomType, q) {
       }
 
       case 'menorah_67': {
-        const baseY = cy + R * 0.62;
-        const topY = cy - R * 0.62;
-        // Base & central shaft
-        drawGlowingLine(ctx, cx - R * 0.32, baseY, cx + R * 0.32, baseY, '#ffe19c', 2.4, 0.9);
-        drawGlowingLine(ctx, cx, baseY, cx, topY, '#ffe19c', 2.2, 0.95);
-        // 3 pairs of semicircular branches
-        [0.32, 0.56, 0.80].forEach((spread, idx) => {
-          const branchR = R * spread;
-          const arcCenterY = topY + branchR * 0.18;
-          ctx.save();
-          ctx.strokeStyle = '#e6b86a';
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.arc(cx, arcCenterY, branchR, 0, Math.PI, false);
-          ctx.stroke();
-          ctx.restore();
+        const baseY = cy + R * .62;
+        const lampY = cy - R * .62;
+        const branchX = [.34, .55, .76];
+        const branchStartY = [cy - R*.22, cy - R*.015, cy + R*.19];
+        const activeIndex = Math.max(0, Math.min(6, Number(state.currentStationIdx) || 0));
+        const metal = '#ffe2a8';
+        const warm = '#e6b86a';
 
-          // Left & right lamps + flames
-          [-branchR, branchR].forEach((dx, sideIdx) => {
-            const lx = cx + dx;
-            const ly = arcCenterY;
-            drawGlowingNode(ctx, lx, ly - 6, 3.8, '#ff9847', '', isStage ? {
-              title: `קנה מנורה · פסוק ${sideIdx === 0 ? 4 - idx : 6 + idx}`,
-              desc: PSALM_67_VERSES[(sideIdx === 0 ? 2 - idx : 4 + idx)] || PSALM_67_VERSES[0]
-            } : null);
-          });
+        // Plinth and central, uninterrupted stem.
+        drawGlowingLine(ctx,cx-R*.30,baseY,cx+R*.30,baseY,metal,2.35,.96);
+        drawGlowingLine(ctx,cx-R*.23,baseY+R*.055,cx+R*.23,baseY+R*.055,warm,1.65,.88);
+        drawGlowingLine(ctx,cx-R*.15,baseY+R*.105,cx+R*.15,baseY+R*.105,metal,1.3,.82);
+        drawGlowingLine(ctx,cx,baseY,cx,lampY+R*.055,metal,2.0,.96);
+
+        // Mirrored curved branches rise from progressively lower points on the stem.
+        branchX.forEach((spread,index)=>[-1,1].forEach(side=>{
+          const sy=branchStartY[index], ey=lampY+R*.055, ex=cx+side*R*spread;
+          ctx.save(); ctx.beginPath(); ctx.moveTo(cx,sy);
+          ctx.bezierCurveTo(cx+side*R*spread*.12,sy-R*.14,cx+side*R*spread*.82,ey+R*.24,ex,ey);
+          ctx.strokeStyle=warm; ctx.lineWidth=1.9; ctx.globalAlpha=.93;
+          ctx.lineCap='round'; ctx.lineJoin='round'; ctx.shadowColor=warm; ctx.shadowBlur=5; ctx.stroke(); ctx.restore();
+        }));
+
+        const lamps=[cx-R*.76,cx-R*.55,cx-R*.34,cx,cx+R*.34,cx+R*.55,cx+R*.76];
+        lamps.forEach((lx,index)=>{
+          const active=index===activeIndex, ly=lampY+R*.055, color=active?'#fff4d3':warm;
+          const w=R*.052, h=R*.042;
+          ctx.save(); ctx.beginPath();
+          ctx.moveTo(lx-w,ly+R*.012); ctx.lineTo(lx+w,ly+R*.012);
+          ctx.moveTo(lx-w*.78,ly+R*.014); ctx.quadraticCurveTo(lx,ly+R*.014+h,lx+w*.78,ly+R*.014);
+          ctx.strokeStyle=color;ctx.lineWidth=active?1.5:1.05;ctx.globalAlpha=active?.98:.84;ctx.lineCap='round';ctx.shadowColor=color;ctx.shadowBlur=active?9:4;ctx.stroke();
+          ctx.beginPath();ctx.moveTo(lx,ly-R*.008);ctx.lineTo(lx,ly+R*.014);ctx.lineWidth=1;ctx.stroke();
+          ctx.beginPath();ctx.moveTo(lx,ly-R*.015);ctx.bezierCurveTo(lx-R*.027,ly-R*.068,lx-R*.006,ly-R*.105,lx,ly-R*.132);ctx.bezierCurveTo(lx+R*.009,ly-R*.096,lx+R*.031,ly-R*.060,lx,ly-R*.015);ctx.closePath();
+          ctx.fillStyle=active?'#fff0bf':'#ffc879';ctx.globalAlpha=active?.94:.74;ctx.shadowColor='#ffb85f';ctx.shadowBlur=active?14:8;ctx.fill();ctx.restore();
+          const verse=PSALM_67_VERSES[index]||PSALM_67_VERSES[0];
+          drawGlowingNode(ctx,lx,ly,Math.max(3.0,R*(active?.018:.014)),color,'',isStage?{
+            title:`נר ${index+1} · פסוק ${index+2}`,
+            desc:verse
+          }:null);
         });
-        // Center lamp
-        drawGlowingNode(ctx, cx, topY - 6, 4.6, '#fff0c2', '', isStage ? {
-          title: 'הנר האמצעי · פסוק ה׳',
-          desc: PSALM_67_VERSES[3]
-        } : null);
         break;
       }
-
       case 'three_mothers': {
         const mothers = [
           { ch: 'ש׳ · אש', ang: -Math.PI / 2, color: palPrimary, desc: 'אש — שמיים, ראש וחום.' },
@@ -32721,6 +32797,441 @@ html body #stageOverlay.open.pure-mode #stageMoreMenu[hidden] { display:none!imp
   sync();
 })();
 </script>
+
+
+<style id="merkavah-v32-normal-stage-layout-final">
+/* v32: reserve a distinct top band for controls; side rails start below it. */
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) .stage-topbar{
+  top:calc(6px + env(safe-area-inset-top,0px))!important;
+  left:max(7px,env(safe-area-inset-left,0px))!important;
+  right:max(7px,env(safe-area-inset-right,0px))!important;
+  z-index:210!important;
+}
+@media(max-width:760px){
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) .stage-topbar{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:4px!important;width:auto!important;height:auto!important;transform:none!important;
+  }
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) .stage-top-actions{
+    order:0!important;width:100%!important;min-width:0!important;display:flex!important;
+    flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:4px!important;
+  }
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) .stage-title-pill{
+    order:1!important;width:100%!important;min-width:0!important;min-height:32px!important;
+    padding:4px 9px!important;overflow:hidden!important;
+  }
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) .stage-title-pill strong{
+    min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+  }
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) .stage-view-switch{display:none!important;}
+}
+
+/* Frequency column: starts below the title, with its own visible close control. */
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) aside#stageFrequencyRail.stage-frequency-rail{
+  position:absolute!important;top:calc(108px + env(safe-area-inset-top,0px))!important;
+  bottom:calc(126px + env(safe-area-inset-bottom,0px))!important;
+  left:max(5px,env(safe-area-inset-left,0px))!important;right:auto!important;
+  width:48px!important;min-width:48px!important;max-width:48px!important;
+  height:auto!important;min-height:0!important;max-height:none!important;transform:none!important;
+  z-index:78!important;display:flex!important;flex-direction:column!important;
+  overflow:hidden!important;padding:30px 4px 7px!important;box-sizing:border-box!important;
+  border-radius:16px!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .rail-close,
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail .rail-close{
+  display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  position:absolute!important;top:4px!important;right:4px!important;left:auto!important;
+  z-index:120!important;width:22px!important;min-width:22px!important;height:22px!important;min-height:22px!important;
+  padding:0!important;border-radius:50%!important;font-size:15px!important;line-height:1!important;
+  align-items:center!important;justify-content:center!important;
+  border:1px solid rgba(238,210,170,.42)!important;background:rgba(7,12,24,.9)!important;color:#fff0d5!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-mode-tabs{
+  display:grid!important;grid-template-columns:1fr 1fr!important;gap:3px!important;width:100%!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-mode-tabs button{
+  width:100%!important;min-width:0!important;height:25px!important;min-height:25px!important;padding:0!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-steps{
+  flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+  margin:5px 0!important;overscroll-behavior:contain!important;scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-steps::-webkit-scrollbar{display:none!important;}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-steps button{
+  width:100%!important;min-width:0!important;height:27px!important;min-height:27px!important;flex:0 0 27px!important;
+  padding:2px 0!important;font-size:.60rem!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-current{
+  flex:0 0 auto!important;margin-top:3px!important;font-size:.58rem!important;text-align:center!important;
+}
+
+/* Breath column: compact and distinct from the resonance dock. */
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) aside#stageBreathRail.stage-breath-rail{
+  position:absolute!important;top:calc(112px + env(safe-area-inset-top,0px))!important;
+  right:max(5px,env(safe-area-inset-right,0px))!important;left:auto!important;bottom:auto!important;
+  width:52px!important;min-width:52px!important;max-width:52px!important;
+  height:232px!important;min-height:232px!important;max-height:232px!important;
+  transform:none!important;translate:none!important;z-index:80!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;overflow:visible!important;padding:30px 5px 7px!important;
+  box-sizing:border-box!important;border-radius:16px!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail #btnBreathMenu{
+  display:flex!important;position:relative!important;inset:auto!important;flex:1 1 auto!important;
+  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;flex-direction:column!important;align-items:center!important;
+  justify-content:space-between!important;gap:5px!important;overflow:hidden!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail #cleanModeBreathOrb,
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail #cleanModeBreathLabel{display:none!important;}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail #breathOrbit{
+  display:block!important;position:relative!important;inset:auto!important;flex:1 1 auto!important;
+  width:14px!important;min-width:14px!important;max-width:14px!important;
+  height:auto!important;min-height:128px!important;max-height:none!important;
+  margin:0 auto!important;overflow:visible!important;transform:none!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail .breath-readout{
+  display:flex!important;flex:0 0 auto!important;width:100%!important;min-height:16px!important;
+  align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail .breath-phase-name{
+  display:block!important;font-size:9px!important;line-height:1.1!important;white-space:nowrap!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail .breath-instruction,
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail .breath-countdown,
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail .breath-guidance-track,
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail .breath-phase-legend,
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail .breath-stats{display:none!important;}
+
+/* RT and settings sit in a quiet centred row, not over the breath rail or title. */
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageResonanceDock{
+  position:absolute!important;top:calc(108px + env(safe-area-inset-top,0px))!important;
+  left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;
+  z-index:86!important;display:grid!important;grid-template-columns:auto auto!important;
+  grid-template-areas:'tone settings' 'tray tray'!important;align-items:center!important;
+  gap:5px!important;width:max-content!important;max-width:calc(100vw - 116px)!important;
+  pointer-events:auto!important;direction:ltr!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageResonanceDock .resonance-tone-floating{grid-area:tone!important;min-width:72px!important;height:32px!important;}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageResonanceDock .resonance-controls-open{grid-area:settings!important;width:32px!important;height:32px!important;}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageResonanceDock .resonance-stage-tray{display:none!important;}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageResonanceDock.has-live-resonance .resonance-stage-tray{display:flex!important;}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageResonancePanel{
+  position:fixed!important;top:calc(150px + env(safe-area-inset-top,0px))!important;
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:min(320px,calc(100vw - 24px))!important;max-height:min(54dvh,460px)!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;z-index:260!important;
+  padding:43px 13px 13px!important;box-sizing:border-box!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageResonancePanel[hidden]{display:none!important;}
+
+/* No floating grounding pill over the controls. The same stop action remains in the ••• menu. */
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) .mv-grounding-stage-trigger{display:none!important;}
+
+/* Menus and drawers have their own close affordance. */
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageMoreMenu:not([hidden]){
+  position:absolute!important;top:calc(94px + env(safe-area-inset-top,0px))!important;
+  right:8px!important;left:auto!important;bottom:auto!important;z-index:250!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;
+  width:min(246px,calc(100vw - 24px))!important;max-height:min(58dvh,460px)!important;
+  overflow-y:auto!important;padding:42px 10px 10px!important;box-sizing:border-box!important;
+  border:1px solid rgba(218,192,151,.35)!important;border-radius:16px!important;
+  background:rgba(7,13,27,.97)!important;box-shadow:0 18px 48px rgba(0,0,0,.55)!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageMoreMenu[hidden]{display:none!important;}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageMoreMenu > button:not(.stage-menu-close){
+  display:flex!important;justify-content:flex-start!important;width:100%!important;min-height:40px!important;height:auto!important;
+  text-align:right!important;padding:8px 10px!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) .stage-menu-close,
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) .breath-menu-close,
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) .resonance-panel-close,
+.mv-grounding-card .mv-grounding-close{
+  display:grid!important;place-items:center!important;position:absolute!important;top:8px!important;right:8px!important;
+  width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;
+  padding:0!important;border:1px solid rgba(229,209,177,.42)!important;border-radius:50%!important;
+  background:rgba(5,12,25,.88)!important;color:#fff0d5!important;font:600 16px/1 'Heebo',sans-serif!important;
+  cursor:pointer!important;z-index:5!important;box-shadow:none!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #breathPatternMenu:not([hidden]){
+  top:0!important;right:calc(100% + 8px)!important;left:auto!important;z-index:250!important;
+  padding:43px 10px 10px!important;box-sizing:border-box!important;
+  max-height:min(58dvh,460px)!important;overflow-y:auto!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageResonancePanel .resonance-panel-close{position:absolute!important;}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageRailRestores{z-index:100!important;}
+@media(max-height:560px){
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;}
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail{height:174px!important;min-height:174px!important;max-height:174px!important;}
+}
+@media(prefers-reduced-motion:reduce){html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageResonanceDock{transition:none!important;}}
+</style>
+
+<script id="merkavah-v32-popup-close-and-layout-sync">
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const stage = $('stageOverlay');
+  if (!stage) return;
+  const makeClose = (id, className, label, parent, before = null) => {
+    if (!parent || $(id)) return $(id);
+    const button = document.createElement('button');
+    button.type = 'button'; button.id = id; button.className = className;
+    button.setAttribute('aria-label', label); button.title = label; button.textContent = '×';
+    if (before && before.parentNode === parent) parent.insertBefore(button, before);
+    else parent.insertBefore(button, parent.firstChild);
+    return button;
+  };
+
+  // The existing rail close buttons are kept and made visible by the final CSS.
+  // Add dedicated close controls only to panels that previously had no close affordance.
+  const moreMenu = $('stageMoreMenu');
+  const moreClose = makeClose('stageMoreMenuClose','stage-menu-close','סגור תפריט כלים',moreMenu);
+  moreClose?.addEventListener('click', event => {
+    event.preventDefault(); event.stopPropagation();
+    moreMenu.hidden = true; $('btnStageMore')?.setAttribute('aria-expanded','false');
+  });
+
+  const breathMenu = $('breathPatternMenu');
+  const breathClose = makeClose('breathPatternMenuClose','breath-menu-close','סגור בחירת תבנית נשימה',breathMenu);
+  breathClose?.addEventListener('click', event => {
+    event.preventDefault(); event.stopPropagation();
+    breathMenu.hidden = true; $('btnBreathMenu')?.setAttribute('aria-expanded','false');
+  });
+
+  const resonancePanel = $('stageResonancePanel');
+  const resonanceDock = $('stageResonanceDock');
+  const settingsButton = $('btnOpenResonanceControls');
+  if (resonancePanel && !resonancePanel.querySelector('#stageResonancePanelClose')) {
+    const close = document.createElement('button');
+    close.type='button'; close.id='stageResonancePanelClose'; close.className='resonance-panel-close';
+    close.setAttribute('aria-label','סגור הגדרות תהודה'); close.title='סגור הגדרות תהודה'; close.textContent='×';
+    resonancePanel.insertBefore(close,resonancePanel.firstChild);
+    close.addEventListener('click',event=>{
+      event.preventDefault();event.stopPropagation();resonancePanel.hidden=true;settingsButton?.setAttribute('aria-expanded','false');
+    });
+  }
+
+  // Make the live AH / OH / UM tray contextual: it appears only while RT is active.
+  const floatingTone = $('btnResonanceToneFloating');
+  const syncResonance = () => {
+    const active = floatingTone?.getAttribute('aria-pressed') === 'true';
+    resonanceDock?.classList.toggle('has-live-resonance', Boolean(active));
+  };
+  if (floatingTone && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncResonance).observe(floatingTone,{attributes:true,attributeFilter:['aria-pressed','class']});
+  }
+  syncResonance();
+
+  // Close competing popups before opening another one; never exit the meditation stage.
+  const closeOtherPanels = except => {
+    if (except !== 'more' && moreMenu && !moreMenu.hidden) {moreMenu.hidden=true;$('btnStageMore')?.setAttribute('aria-expanded','false');}
+    if (except !== 'breath' && breathMenu && !breathMenu.hidden) {breathMenu.hidden=true;$('btnBreathMenu')?.setAttribute('aria-expanded','false');}
+    if (except !== 'resonance' && resonancePanel && !resonancePanel.hidden) {resonancePanel.hidden=true;settingsButton?.setAttribute('aria-expanded','false');}
+    if (except !== 'guidance' && $('stageGuidancePanel') && !$('stageGuidancePanel').hidden) {
+      $('stageGuidancePanel').hidden=true;$('btnStageGuidance')?.setAttribute('aria-expanded','false');
+    }
+  };
+  $('btnStageMore')?.addEventListener('click',()=>closeOtherPanels('more'),true);
+  $('btnBreathMenu')?.addEventListener('click',()=>closeOtherPanels('breath'),true);
+  settingsButton?.addEventListener('click',()=>closeOtherPanels('resonance'),true);
+  $('btnStageGuidance')?.addEventListener('click',()=>closeOtherPanels('guidance'),true);
+  $('btnStageFrequencyToggle')?.addEventListener('click',()=>closeOtherPanels('none'),true);
+
+  // Add an X to the grounding dialog when it is created; its click uses the original return action.
+  const addGroundingClose = root => {
+    const card = root?.querySelector('.mv-grounding-card');
+    if (!card || card.querySelector('.mv-grounding-close')) return;
+    const close = document.createElement('button');
+    close.type='button';close.className='mv-grounding-close';close.setAttribute('aria-label','סגור חלונית קרקוע');close.title='סגור חלונית קרקוע';close.textContent='×';
+    card.insertBefore(close,card.firstChild);
+    close.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();card.querySelector('[data-action="return"]')?.click();});
+  };
+  document.querySelectorAll('.mv-grounding-dialog').forEach(addGroundingClose);
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
+      if(node.nodeType!==1)return;
+      if(node.matches?.('.mv-grounding-dialog'))addGroundingClose(node);
+      node.querySelectorAll?.('.mv-grounding-dialog').forEach(addGroundingClose);
+    }))).observe(document.body,{childList:true,subtree:true});
+  }
+
+  // Escape closes the topmost local drawer. The grounding dialog keeps its original pause/exit handling.
+  window.addEventListener('keydown',event=>{
+    if(event.key!=='Escape'||!stage.classList.contains('open'))return;
+    if(moreMenu&&!moreMenu.hidden){moreMenu.hidden=true;$('btnStageMore')?.setAttribute('aria-expanded','false');event.preventDefault();event.stopImmediatePropagation();return;}
+    if(breathMenu&&!breathMenu.hidden){breathMenu.hidden=true;$('btnBreathMenu')?.setAttribute('aria-expanded','false');event.preventDefault();event.stopImmediatePropagation();return;}
+    if(resonancePanel&&!resonancePanel.hidden){resonancePanel.hidden=true;settingsButton?.setAttribute('aria-expanded','false');event.preventDefault();event.stopImmediatePropagation();return;}
+    const grounding=document.querySelector('.mv-grounding-dialog:not([hidden])');
+    if(grounding){grounding.querySelector('.mv-grounding-close')?.click();event.preventDefault();event.stopImmediatePropagation();}
+  },true);
+})();
+</script>
+
+
+<style id="merkavah-v32-rail-specificity-guard">
+/* Defeat legacy logical-inset/translate rules and restore the existing close controls. */
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) aside#stageBreathRail.stage-breath-rail .rail-close,
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) aside#stageBreathRail.stage-breath-rail #btnCloseBreathRail,
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) aside#stageFrequencyRail.stage-frequency-rail .rail-close,
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) aside#stageFrequencyRail.stage-frequency-rail #btnCloseFrequencyRail{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #breathPatternMenu:not([hidden]){top:40px!important;}
+.mv-grounding-card{position:relative!important;}
+html body #stageOverlay.open.pure-mode #stageMoreMenu:not([hidden]) .stage-menu-close{position:absolute!important;top:7px!important;right:7px!important;width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;z-index:8!important;padding:0!important;border-radius:50%!important;}
+</style>
+
+<script id="merkavah-v32-inline-normal-rail-authority">
+(() => {
+  const $=id=>document.getElementById(id),stage=$('stageOverlay');if(!stage)return;
+  const set=(el,values)=>{if(!el)return;Object.entries(values).forEach(([k,v])=>{if(el.style.getPropertyValue(k)!==v||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,v,'important');});};
+  const managed=['inset','inset-block','inset-inline','inset-block-start','inset-block-end','inset-inline-start','inset-inline-end','top','right','bottom','left','width','min-width','max-width','height','min-height','max-height','padding','box-sizing','border-radius','overflow','transform','translate','z-index'];
+  const clear=el=>managed.forEach(k=>{if(el?.style.getPropertyValue(k))el.style.removeProperty(k);});
+  function sync(){
+    const normal=stage.classList.contains('open')&&!stage.classList.contains('pure-mode')&&!stage.classList.contains('vision-mode');
+    const compactLandscape=normal&&window.matchMedia('(orientation:landscape) and (max-height:560px)').matches;
+    const f=$('stageFrequencyRail'),b=$('stageBreathRail');
+    if(!normal){clear(f);clear(b);return;}
+    // RTL inline-start is the physical right edge; inline-end is the physical left edge.
+    set(f,{
+      position:'absolute', 'inset-block-start':'calc(108px + env(safe-area-inset-top,0px))','inset-block-end':compactLandscape?'calc(146px + env(safe-area-inset-bottom,0px))':'calc(126px + env(safe-area-inset-bottom,0px))',
+      'inset-inline-start':'auto','inset-inline-end':'max(5px,env(safe-area-inset-left,0px))',
+      width:'78px','min-width':'78px','max-width':'78px',height:'auto','min-height':'0','max-height':'none',
+      transform:'none',translate:'none','z-index':'78',padding:'30px 7px 7px','box-sizing':'border-box','border-radius':'16px',overflow:'hidden'
+    });
+    set(b,{
+      position:'absolute','inset-block-start':'calc(112px + env(safe-area-inset-top,0px))','inset-block-end':'auto',
+      'inset-inline-start':'max(5px,env(safe-area-inset-right,0px))','inset-inline-end':'auto',
+      width:'52px','min-width':'52px','max-width':'52px',height:compactLandscape?'132px':'232px','min-height':compactLandscape?'132px':'232px','max-height':compactLandscape?'132px':'232px',
+      transform:'none',translate:'none','z-index':'80',padding:'30px 5px 7px','box-sizing':'border-box','border-radius':'16px',overflow:'visible'
+    });
+    for(const id of ['btnCloseFrequencyRail','btnCloseBreathRail']){
+      const x=$(id);set(x,{display:'grid',visibility:'visible',opacity:'1','pointer-events':'auto',position:'absolute',top:'4px',right:'4px',left:'auto',width:'22px','min-width':'22px',height:'22px','min-height':'22px',padding:'0','z-index':'120','border-radius':'50%'});
+    }
+  }
+  sync();
+  if(typeof MutationObserver!=='undefined'){
+    new MutationObserver(sync).observe(stage,{attributes:true,attributeFilter:['class']});
+    // Legacy reset code clears physical insets and widths on stage-mode changes.
+    // Watch the rail style and restore only properties that were cleared.
+    [ $('stageFrequencyRail'), $('stageBreathRail') ].filter(Boolean).forEach(el=>new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['style']}));
+  }
+})();
+</script>
+
+
+<style id="merkavah-v32-1-close-controls-final">
+/* Final close affordances for the two remaining dismissible utility panels. */
+#bottomMenuPanel{position:relative!important;padding-top:44px!important;}
+#bottomMenuPanel[hidden]{display:none!important;}
+#bottomMenuPanel .bottom-menu-close,
+#mvVisionAudioPanel .mv-vision-audio-close{
+  position:absolute!important;top:8px!important;right:9px!important;z-index:20!important;
+  display:grid!important;place-items:center!important;width:28px!important;height:28px!important;
+  min-width:28px!important;min-height:28px!important;padding:0!important;margin:0!important;
+  border:1px solid rgba(203,218,245,.32)!important;border-radius:50%!important;
+  background:rgba(6,13,29,.92)!important;color:#f4e6cb!important;
+  font:600 16px/1 'Heebo',sans-serif!important;cursor:pointer!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.25)!important;
+}
+#mvVisionAudioPanel{position:relative!important;padding-top:44px!important;}
+#mvVisionAudioPanel[hidden]{display:none!important;}
+@media(max-width:430px){
+  #bottomMenuPanel{max-height:min(66dvh,520px)!important;overflow-y:auto!important;}
+  #mvVisionAudioPanel{max-height:62dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important;}
+}
+/* Short landscape phones keep the two rails vertical at the edges and above the dock. */
+@media(orientation:landscape) and (max-height:560px){
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageResonanceDock{top:calc(66px + env(safe-area-inset-top,0px))!important;}
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-steps{flex-direction:column!important;}
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail #btnBreathMenu{flex-direction:column!important;justify-content:center!important;gap:2px!important;}
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail .clean-mode-breath-orb,
+  html body #stageOverlay.open.rails-horizontal:not(.pure-mode):not(.vision-mode) #stageBreathRail .breath-readout{display:none!important;}
+  html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageBreathRail .breath-orbit{flex:0 0 56px!important;width:12px!important;min-height:56px!important;height:56px!important;max-height:56px!important;}
+}
+</style>
+
+<script id="merkavah-v32-1-remaining-close-controls">
+(() => {
+  'use strict';
+  const byId=id=>document.getElementById(id);
+  const addClose=(panel,id,cls,label)=>{
+    if(!panel)return null;
+    let button=byId(id);
+    if(!button){
+      button=document.createElement('button');button.type='button';button.id=id;button.className=cls;
+      button.textContent='×';button.setAttribute('aria-label',label);button.title=label;
+      panel.insertBefore(button,panel.firstChild);
+    }
+    return button;
+  };
+
+  const menu=byId('bottomMenuPanel');
+  const menuButton=document.querySelector('.dock-btn[data-nav-action="menu"]');
+  const menuClose=addClose(menu,'bottomMenuPanelClose','bottom-menu-close','סגור תפריט ההיכל');
+  menuClose?.addEventListener('click',event=>{
+    event.preventDefault();event.stopPropagation();
+    if(menu)menu.hidden=true;menuButton?.setAttribute('aria-expanded','false');
+  });
+
+  const audioPanel=byId('mvVisionAudioPanel');
+  const audioToggle=byId('mvVisionAudioSettings');
+  const audioClose=addClose(audioPanel,'mvVisionAudioPanelClose','mv-vision-audio-close','סגור הגדרות שמע וקריינות');
+  audioClose?.addEventListener('click',event=>{
+    event.preventDefault();event.stopPropagation();
+    if(audioPanel)audioPanel.hidden=true;audioToggle?.setAttribute('aria-expanded','false');
+  });
+
+  // Escape dismisses an open utility panel before it can close the containing experience.
+  window.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    if(menu&& !menu.hidden){menu.hidden=true;menuButton?.setAttribute('aria-expanded','false');event.preventDefault();event.stopImmediatePropagation();return;}
+    if(audioPanel&& !audioPanel.hidden){audioPanel.hidden=true;audioToggle?.setAttribute('aria-expanded','false');event.preventDefault();event.stopImmediatePropagation();}
+  },true);
+})();
+</script>
+
+
+<style id="merkavah-v33-frequency-rail-final-correction">
+/* Keep exactly one frequency scale visible; legacy !important display rules must not defeat hidden. */
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail{
+  width:78px!important;min-width:78px!important;max-width:78px!important;
+  padding:30px 7px 7px!important;box-sizing:border-box!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-steps[hidden],
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail [hidden]{
+  display:none!important;visibility:hidden!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-mode-tabs{
+  display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important;width:100%!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-mode-tabs button{
+  min-width:0!important;width:100%!important;height:27px!important;min-height:27px!important;
+  font-size:11px!important;line-height:1!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-steps:not([hidden]){
+  display:flex!important;flex:1 1 0!important;min-width:0!important;width:100%!important;
+  flex-direction:column!important;gap:3px!important;overflow-y:auto!important;overflow-x:hidden!important;
+  margin:5px 0!important;padding:0!important;scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-steps button{
+  box-sizing:border-box!important;display:flex!important;flex:0 0 29px!important;
+  width:100%!important;min-width:0!important;height:29px!important;min-height:29px!important;
+  justify-content:center!important;align-items:center!important;gap:4px!important;
+  padding:2px 4px!important;font-size:11px!important;line-height:1!important;
+  white-space:nowrap!important;overflow:hidden!important;font-variant-numeric:tabular-nums!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-steps button span{
+  display:inline-block!important;max-width:100%!important;font-size:inherit!important;line-height:1!important;
+}
+html body #stageOverlay.open:not(.pure-mode):not(.vision-mode) #stageFrequencyRail .frequency-current{
+  width:100%!important;max-width:100%!important;flex:0 0 auto!important;
+  margin:4px 0 0!important;font-size:10px!important;line-height:1.2!important;
+  white-space:nowrap!important;text-align:center!important;overflow:visible!important;
+}
+</style>
 
 </body>
 </html>
