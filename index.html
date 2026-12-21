@@ -36775,7 +36775,7 @@ body.mvcp-fullscreen-open> :not(#mvCreativePlayground):not(#mvcpIosFullscreenGui
   window.addEventListener('mv:external-audio-change',updateEngine);
   const dimensionFactor=d=>Math.pow(2,(clamp(d,2,8)-3)/6);
   const activeDimension=()=>clamp(state.dimension||3,2,8);
-  function geometryScaleForCount(count){return count<=1?.40:count===2?.31:count===3?.26:count===4?.23:count<=6?.20:.175;}
+  function geometryScaleForCount(count){return count<=1?.50:count===2?.39:count===3?.33:count===4?.29:count<=6?.255:.22;}
   // Visual interval map: each actual frequency is compared with the lowest pitched
   // layer and fitted to the nearest simple Just-Intonation ratio (cents deviation shown).
   // The geometry is an explicit mathematical visualization, not a claim about an ancient code.
@@ -37658,7 +37658,7 @@ body.mvcp-fullscreen-open> :not(#mvCreativePlayground):not(#mvcpIosFullscreenGui
   window.visualViewport?.addEventListener('resize',()=>{viewportHeight();if(pseudoFullscreen)requestAnimationFrame(drawScene);},{passive:true});
   window.visualViewport?.addEventListener('scroll',()=>{if(pseudoFullscreen)viewportHeight();},{passive:true});
   viewportHeight();
-  $('mvcpLandscape').value=state.landscape;$('mvcpLandscape').addEventListener('change',event=>{state.landscape=event.target.value;drawScene();});
+  $('mvcpLandscape').value=state.landscape;workspace.dataset.landscape=state.landscape;$('mvcpLandscape').addEventListener('change',event=>{state.landscape=event.target.value;workspace.dataset.landscape=state.landscape;drawScene();scheduleSceneFrame();});
   workspace.querySelectorAll('[data-mvcp-add]').forEach(button=>button.addEventListener('click',()=>{
     const type=button.dataset.mvcpAdd;
     if(type==='verse'){
@@ -38319,7 +38319,7 @@ body.mvcp-fullscreen-open> :not(#mvCreativePlayground):not(#mvcpIosFullscreenGui
     }else if(shape==='merkavah'||shape==='star-tetrahedron'){
       // Exact 3D star-tetrahedron: the eight cube corners split by parity
       // into two congruent regular tetrahedra (6 edges each, 12 total).
-      const root=1/Math.sqrt(3),yaw=.56+spin*1.15,pitch=.52+Math.sin(spin*.72)*.16;
+      const root=1/Math.sqrt(3),yaw=.78+spin*1.15,pitch=.76+Math.sin(spin*.72)*.12;
       const rotateProject=([x,y,z])=>{
         const x1=x*Math.cos(yaw)-z*Math.sin(yaw),z1=x*Math.sin(yaw)+z*Math.cos(yaw);
         const y2=y*Math.cos(pitch)-z1*Math.sin(pitch),z2=y*Math.sin(pitch)+z1*Math.cos(pitch);
@@ -38444,6 +38444,101 @@ body.mvcp-fullscreen-open> :not(#mvCreativePlayground):not(#mvcpIosFullscreenGui
     }
     ctx.restore();
   }
+  function drawAuroraBorealis(w,h,time,energy=0){
+    // Aurora Borealis: translucent vertical curtains and broad flowing sheets.
+    // Canvas2D-only, deterministic geometry, no per-frame DOM work or blur filters.
+    const t=time*.000105, min=Math.min(w,h), intensity=.78+Math.min(.22,Math.max(0,energy)*.22);
+    ctx.save();
+    ctx.globalCompositeOperation='screen';
+
+    // Distant atmospheric oval: the glow is broad and quiet so text and geometry remain legible.
+    const sky=ctx.createRadialGradient(w*.50,h*.24,1,w*.50,h*.27,min*.92);
+    sky.addColorStop(0,'rgba(85,220,190,.105)');
+    sky.addColorStop(.34,'rgba(79,174,213,.065)');
+    sky.addColorStop(.68,'rgba(126,129,231,.028)');
+    sky.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.globalAlpha=intensity;ctx.fillStyle=sky;ctx.fillRect(0,0,w,h*.78);
+
+    // A high, sweeping ribbon gives the scene its northern-lights arc.
+    const arc=new Path2D();
+    const arcY=h*.18+Math.sin(t*.55)*h*.012;
+    arc.moveTo(-w*.08,arcY+h*.10);
+    arc.bezierCurveTo(w*.18,arcY-h*.11,w*.33,arcY+h*.12,w*.52,arcY+h*.005);
+    arc.bezierCurveTo(w*.73,arcY-h*.13,w*.91,arcY+h*.08,w*1.08,arcY-h*.025);
+    const arcGlow=ctx.createLinearGradient(0,arcY-h*.16,w,arcY+h*.18);
+    arcGlow.addColorStop(0,'rgba(95,230,201,0)');
+    arcGlow.addColorStop(.34,'rgba(99,242,214,.16)');
+    arcGlow.addColorStop(.64,'rgba(149,190,255,.18)');
+    arcGlow.addColorStop(1,'rgba(186,151,255,0)');
+    ctx.globalAlpha=.72;ctx.strokeStyle=arcGlow;ctx.lineWidth=Math.max(18,min*.055);
+    ctx.shadowColor='rgba(96,232,211,.38)';ctx.shadowBlur=22;ctx.stroke(arc);
+    ctx.shadowBlur=0;ctx.globalAlpha=.45;ctx.strokeStyle='rgba(225,255,249,.42)';ctx.lineWidth=Math.max(.8,min*.0022);ctx.stroke(arc);
+
+    // Four gently folded curtains. Their width and opacity taper toward the horizon.
+    const curtains=[
+      {x:.18,phase:.2,width:.030,color:'rgba(76,236,178,.20)',edge:'rgba(199,255,232,.48)'},
+      {x:.39,phase:1.7,width:.040,color:'rgba(74,222,215,.19)',edge:'rgba(198,255,251,.50)'},
+      {x:.64,phase:3.05,width:.034,color:'rgba(111,186,255,.18)',edge:'rgba(215,238,255,.46)'},
+      {x:.84,phase:4.35,width:.029,color:'rgba(176,145,255,.16)',edge:'rgba(235,222,255,.44)'}
+    ];
+    curtains.forEach((v,i)=>{
+      const left=[],right=[],center=new Path2D();
+      const steps=26;
+      for(let k=0;k<=steps;k++){
+        const u=k/steps;
+        const y=h*(.045+u*.58);
+        const sway=Math.sin(u*5.4+t*(.66+i*.075)+v.phase)*w*.043+
+          Math.sin(u*12.2-t*.48+v.phase*1.4)*w*.011+
+          Math.sin(u*2.1+t*.31+i)*w*.016;
+        const taper=.22+.78*Math.sin(Math.PI*u*.86);
+        const width=w*v.width*taper*(.88+.12*Math.sin(t*1.1+i));
+        const x=w*v.x+sway;
+        left.push([x-width,y]);right.push([x+width,y]);
+        if(k===0)center.moveTo(x,y);else center.lineTo(x,y);
+      }
+      const sheet=new Path2D();
+      left.forEach((pt,k)=>k?sheet.lineTo(pt[0],pt[1]):sheet.moveTo(pt[0],pt[1]));
+      for(let k=right.length-1;k>=0;k--)sheet.lineTo(right[k][0],right[k][1]);
+      sheet.closePath();
+      const fill=ctx.createLinearGradient(0,h*.04,0,h*.68);
+      fill.addColorStop(0,'rgba(255,255,255,0)');
+      fill.addColorStop(.16,v.color);
+      fill.addColorStop(.48,v.color.replace(/,[^,]+\)$/,',.11)'));
+      fill.addColorStop(.78,'rgba(102,203,220,.035)');
+      fill.addColorStop(1,'rgba(100,184,223,0)');
+      ctx.globalAlpha=.82;ctx.fillStyle=fill;ctx.fill(sheet);
+
+      // Fine filaments follow each curtain to create a luminous, layered edge.
+      ctx.globalAlpha=.70;ctx.strokeStyle=v.edge;ctx.lineWidth=Math.max(.65,min*.0016);
+      ctx.shadowColor=v.color;ctx.shadowBlur=10;ctx.stroke(center);
+      ctx.shadowBlur=0;ctx.globalAlpha=.35;ctx.lineWidth=Math.max(.45,min*.001);
+      [-.42,.42].forEach(offset=>{
+        const strand=new Path2D();
+        for(let k=0;k<=steps;k++){
+          const u=k/steps,pt=left[k],rt=right[k],x=(pt[0]+rt[0])*.5+(rt[0]-pt[0])*.5*offset;
+          if(k===0)strand.moveTo(x,pt[1]);else strand.lineTo(x,pt[1]);
+        }
+        ctx.stroke(strand);
+      });
+      // A few bright motes travel along the curtain itself, not in circular orbits.
+      for(let m=0;m<2;m++){
+        const u=(t*.12+m*.49+i*.17)%1,k=Math.min(steps,Math.floor(u*steps));
+        const x=(left[k][0]+right[k][0])*.5,y=left[k][1];
+        const r=1.0+(m*.35),g=ctx.createRadialGradient(x,y,0,x,y,r*7);
+        g.addColorStop(0,'rgba(255,255,255,.90)');g.addColorStop(.24,'rgba(177,255,235,.43)');g.addColorStop(1,'rgba(113,225,212,0)');
+        ctx.globalAlpha=.46;ctx.fillStyle=g;ctx.fillRect(x-r*7,y-r*7,r*14,r*14);
+      }
+    });
+
+    // Low horizon haze anchors the veils without covering the crystal floor.
+    const haze=ctx.createLinearGradient(0,h*.47,0,h*.82);
+    haze.addColorStop(0,'rgba(104,225,213,0)');
+    haze.addColorStop(.55,'rgba(104,211,212,.045)');
+    haze.addColorStop(1,'rgba(102,179,227,0)');
+    ctx.globalAlpha=.9;ctx.fillStyle=haze;ctx.fillRect(0,h*.47,w,h*.35);
+    ctx.restore();
+  }
+
   function geometryFloorPoint(layer,w,h){
     const cx=w*.5,floorY=h*.72,rx=Math.min(w*.46,h*.48),ry=Math.min(h*.14,rx*.38);
     const sceneY=clamp(Number(layer?.sceneY)||69,64,74),depth=clamp((sceneY-69)/5,-1,1);
@@ -38529,28 +38624,24 @@ body.mvcp-fullscreen-open> :not(#mvCreativePlayground):not(#mvcpIosFullscreenGui
     ctx.restore();
   }
   function drawMerkavahFloorProjection(x,y,r,flatten,rotation,color,time,selected=true){
+    // The floor receives only a restrained contact seal. The volumetric Merkavah
+    // itself is rendered above it; repeating a second full-size star here caused
+    // the doubled, tangled geometry visible on narrow screens.
     const hue=color||'#9de4ff';
     ctx.save();ctx.translate(x,y);ctx.rotate(rotation||0);
-    ctx.globalCompositeOperation='screen';ctx.globalAlpha=selected?1:.72;
-    const glow=ctx.createRadialGradient(0,0,2,0,0,r*1.12);
-    glow.addColorStop(0,'rgba(191,235,255,.15)');glow.addColorStop(.46,'rgba(129,201,255,.06)');glow.addColorStop(1,'rgba(129,201,255,0)');
-    ctx.fillStyle=glow;ctx.beginPath();ctx.ellipse(0,0,r*1.08,r*.85,0,0,Math.PI*2);ctx.fill();
-    ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor=hue;ctx.shadowBlur=selected?16:9;
-    const outer=r*.92;
-    ctx.beginPath();for(let i=0;i<6;i++){const a=-Math.PI/2+i*Math.PI/3,xp=Math.cos(a)*outer,yp=Math.sin(a)*outer;if(!i)ctx.moveTo(xp,yp);else ctx.lineTo(xp,yp);}ctx.closePath();
-    ctx.strokeStyle='rgba(221,245,255,.92)';ctx.lineWidth=Math.max(1.15,r*.009);ctx.stroke();
-    // Interlocking upward and downward tetrahedral projections.
-    [[0,2,4],[1,3,5]].forEach((ids,k)=>{
-      ctx.beginPath();ids.forEach((n,j)=>{const a=-Math.PI/2+n*Math.PI/3,xp=Math.cos(a)*outer,yp=Math.sin(a)*outer;if(!j)ctx.moveTo(xp,yp);else ctx.lineTo(xp,yp);});ctx.closePath();
-      ctx.strokeStyle=k?'rgba(255,232,188,.98)':hue;ctx.lineWidth=Math.max(1.45,r*.014);ctx.stroke();
-    });
-    ctx.beginPath();ctx.arc(0,0,r*.37,0,Math.PI*2);ctx.strokeStyle='rgba(255,248,224,.92)';ctx.lineWidth=Math.max(1.05,r*.009);ctx.stroke();
-    for(let i=0;i<6;i++){
-      const a=-Math.PI/2+i*Math.PI/3,xp=Math.cos(a)*outer,yp=Math.sin(a)*outer;
-      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(xp,yp);ctx.strokeStyle=i%2?'rgba(189,229,255,.54)':'rgba(255,233,196,.62)';ctx.lineWidth=Math.max(.75,r*.005);ctx.stroke();
-      ctx.beginPath();ctx.arc(xp,yp,Math.max(1.8,r*.018),0,Math.PI*2);ctx.fillStyle=i%2?'#e9faff':'#fff0cb';ctx.fill();
-    }
-    ctx.beginPath();ctx.arc(0,0,r*.105,0,Math.PI*2);ctx.fillStyle='rgba(237,250,255,.18)';ctx.fill();ctx.strokeStyle='#fff5dc';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.globalCompositeOperation='screen';
+    ctx.globalAlpha=selected?.30:.12;
+    const seal=r*.48;
+    const glow=ctx.createRadialGradient(0,0,1,0,0,seal*1.5);
+    glow.addColorStop(0,'rgba(191,235,255,.13)');
+    glow.addColorStop(.55,'rgba(129,201,255,.045)');
+    glow.addColorStop(1,'rgba(129,201,255,0)');
+    ctx.fillStyle=glow;ctx.beginPath();ctx.ellipse(0,0,seal,seal*.30,0,0,Math.PI*2);ctx.fill();
+    ctx.lineWidth=Math.max(.7,r*.004);ctx.strokeStyle='rgba(221,245,255,.34)';
+    ctx.shadowColor=hue;ctx.shadowBlur=selected?7:3;
+    ctx.beginPath();ctx.ellipse(0,0,seal*.78,seal*.24,0,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,seal*.12,0,Math.PI*2);
+    ctx.fillStyle='rgba(239,250,255,.38)';ctx.fill();
     ctx.shadowBlur=0;ctx.restore();
   }
   function drawUnifiedSanctuary(w,h,time,profile=null,energy=0){
@@ -38560,7 +38651,7 @@ body.mvcp-fullscreen-open> :not(#mvCreativePlayground):not(#mvcpIosFullscreenGui
     const spotlightLayer=state.spotlightId?state.layers.find(item=>item.id===state.spotlightId&&item.type==='geometry'):null;
     if(spotlightLayer){
       const floorPoint=geometryFloorPoint({sceneX:50,sceneY:69},w,h);
-      const sx=w*.5,sy=h*.50,r=min*.335,style=spotlightLayer.spotlightStyle||'sapphire';
+      const sx=w*.5,sy=h*.475,r=min*.355,style=spotlightLayer.spotlightStyle||'sapphire';
       const hue=style==='fire'?'#ff963d':style==='white'?'#f1fbff':'#36baff';
       const edge=style==='fire'?'#ffd08a':style==='white'?'#ffffff':'#a8e8ff';
       ctx.save();ctx.globalCompositeOperation='source-over';
@@ -38575,6 +38666,9 @@ body.mvcp-fullscreen-open> :not(#mvCreativePlayground):not(#mvcpIosFullscreenGui
       }
       ctx.restore();
 
+      // The Aurora landscape remains visible behind a focused geometry model.
+      // Other landscapes keep their restrained star atmosphere.
+      if(state.landscape==='aurora')drawAuroraBorealis(w,h,time,energy);
       // Keep the oblique floor visible beneath the model, not as a top-down overlay.
       drawHeikhalHarmonicFloor(w,h,time,fit);
       ctx.save();ctx.globalCompositeOperation='screen';
@@ -38602,7 +38696,7 @@ body.mvcp-fullscreen-open> :not(#mvCreativePlayground):not(#mvcpIosFullscreenGui
       // Dragging in this state changes its rotation while it stays centered.
       const focusColor=style==='fire'?'#ff963d':style==='white'?'#e9f9ff':'#36baff';
       ctx.save();ctx.globalAlpha=1;ctx.translate(sx,sy);
-      drawHeroGeometry(spotlightLayer.shape||'merkavah',0,0,r*1.44,fit,time+(Number(spotlightLayer.rotation)||0)*28571,Math.max(.48,energy+.30),focusColor);
+      drawHeroGeometry(spotlightLayer.shape||'merkavah',0,0,r*1.62,fit,time+(Number(spotlightLayer.rotation)||0)*28571,Math.max(.62,energy+.38),focusColor);
       ctx.restore();
       return;
     }
@@ -38642,7 +38736,9 @@ body.mvcp-fullscreen-open> :not(#mvCreativePlayground):not(#mvcpIosFullscreenGui
     }
     ctx.restore();
 
-    drawCelestialCurtains(w,h,time);
+    // Aurora is a distinct animated light environment, not merely a teal color preset.
+    if(state.landscape==='aurora')drawAuroraBorealis(w,h,time,energy);
+    else drawCelestialCurtains(w,h,time);
     drawHeikhalHarmonicFloor(w,h,time,fit);
 
     // The upper atmosphere is kept diffuse; the floor geometry is the luminous focal point.
@@ -38802,12 +38898,15 @@ body.mvcp-fullscreen-open> :not(#mvCreativePlayground):not(#mvcpIosFullscreenGui
   function scheduleSceneFrame(){if(!drawTimer&&!state.destroyed&&document.visibilityState!=='hidden'&&sceneIsVisible())drawTimer=window.setTimeout(()=>drawLoop(performance.now()),32);}
   function drawLoop(now=performance.now()){
     drawTimer=0;if(state.destroyed||!sceneIsVisible())return;
-    const mobileFrame=window.matchMedia('(max-width:720px)').matches;const frameGap=reduceMotion?320:(mobileFrame?52:38);
-    const renderStart=performance.now();
-    try{drawScene(now);window.__mvcpLastRenderCost=performance.now()-renderStart;}
-    catch(error){window.__mvcpRenderError=String(error?.stack||error);engineStatus('שגיאת ציור — נסו לבחור מחדש את המרחב');}
+    const mobileFrame=window.matchMedia('(max-width:720px)').matches;const frameBudget=reduceMotion?320:(mobileFrame?54:38);
+    const renderStart=performance.now();let renderCost=0;
+    try{drawScene(now);renderCost=performance.now()-renderStart;window.__mvcpLastRenderCost=renderCost;}
+    catch(error){window.__mvcpRenderError=String(error?.stack||error);engineStatus('שגיאת ציור — נסו לבחור מחדש את המרחב');renderCost=performance.now()-renderStart;}
     if(now-lastInspectorUpdate>240){updateBinauralInspectorReadout();lastInspectorUpdate=now;}lastDraw=now;
-    if(!state.destroyed&&sceneIsVisible())drawTimer=window.setTimeout(()=>drawLoop(performance.now()),frameGap);
+    // Keep a stable frame budget: subtract actual draw time instead of adding it to
+    // a fixed timeout. This avoids the creeping slow cadence on mobile Safari.
+    const nextDelay=reduceMotion?frameBudget:Math.max(10,frameBudget-renderCost);
+    if(!state.destroyed&&sceneIsVisible())drawTimer=window.setTimeout(()=>drawLoop(performance.now()),nextDelay);
   }
   scheduleSceneFrame();
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(drawTimer)clearTimeout(drawTimer);drawTimer=0;pauseNatureLayers();}else scheduleSceneFrame();});
@@ -40944,5 +41043,70 @@ html.mvcp-fullscreen-open,body.mvcp-fullscreen-open{margin:0!important;padding:0
 @media(max-width:520px){#mvCreativePlayground .mvcp-palette{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px 6px!important}#mvCreativePlayground .mvcp-palette .mvcp-tool .glyph{width:44px!important;height:42px!important}#mvCreativePlayground .mvcp-palette .mvcp-tool .glyph .mvcp-crystal-svg{width:38px!important;height:40px!important}#mvCreativePlayground .mvcp-verse-projection:not([hidden]){max-width:96%!important;width:96%!important}#mvCreativePlayground #mvcpVerseText{font-size:clamp(1.28rem,5.6vw,1.92rem)!important;line-height:1.45!important}}
 @media(min-width:760px){#mvCreativePlayground .mvcp-palette{grid-template-columns:repeat(10,minmax(0,1fr))!important}}
 </style>
+
+
+<style id="mvcp-precision-stage-visual-fix-20261221">
+/* Remove the accidental square selection plate behind instrument glyphs. */
+#mvCreativePlayground #mvcpLayerField .mvcp-object,
+#mvCreativePlayground #mvcpLayerField .mvcp-object[aria-pressed="true"],
+#mvCreativePlayground #mvcpLayerField .mvcp-object-select,
+#mvCreativePlayground #mvcpLayerField .mvcp-object[aria-pressed="true"] .mvcp-object-select{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  outline:0!important;box-shadow:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+#mvCreativePlayground #mvcpLayerField .mvcp-object::before,
+#mvCreativePlayground #mvcpLayerField .mvcp-object::after,
+#mvCreativePlayground #mvcpLayerField .mvcp-object-select::before,
+#mvCreativePlayground #mvcpLayerField .mvcp-object-select::after{
+  content:none!important;display:none!important;
+}
+#mvCreativePlayground #mvcpLayerField .mvcp-object[aria-pressed="true"] .obj-icon{
+  filter:drop-shadow(0 0 9px rgba(236,249,255,.88))
+         drop-shadow(0 0 22px rgba(117,204,255,.52))!important;
+}
+#mvCreativePlayground #mvcpLayerField .mvcp-object[data-layer-type="nature"] .obj-icon{
+  filter:drop-shadow(0 0 10px rgba(158,244,183,.82))
+         drop-shadow(0 0 24px rgba(84,205,132,.48))!important;
+}
+#mvCreativePlayground .mvcp-object-select:focus,
+#mvCreativePlayground .mvcp-object-select:focus-visible{
+  outline:0!important;box-shadow:none!important;
+}
+</style>
+
+
+
+<style id="mvcp-aurora-premium-finish-20261221">
+/* Distinct Aurora atmosphere for the creative sanctuary; isolated from the Journeys view. */
+#mvCreativePlayground[data-landscape="aurora"] .mvcp-scene{
+  background:
+    radial-gradient(ellipse at 50% 18%,rgba(92,238,203,.13),transparent 42%),
+    radial-gradient(ellipse at 18% 37%,rgba(91,207,241,.10),transparent 39%),
+    radial-gradient(ellipse at 82% 31%,rgba(173,151,255,.10),transparent 38%),
+    linear-gradient(180deg,#04172c 0%,#08243b 48%,#04152b 100%)!important;
+  border-color:rgba(172,240,234,.24)!important;
+  box-shadow:inset 0 0 92px rgba(79,208,205,.075),inset 0 1px rgba(255,255,255,.13),0 18px 48px rgba(0,0,0,.25)!important;
+}
+#mvCreativePlayground[data-landscape="aurora"] .mvcp-scene:before{
+  opacity:.28!important;
+  background:linear-gradient(180deg,rgba(209,255,248,.08),transparent 30%,rgba(119,192,255,.035) 68%,rgba(2,14,29,.22))!important;
+  animation:mvcpAuroraGlassDrift 28s ease-in-out infinite alternate!important;
+}
+#mvCreativePlayground[data-landscape="aurora"] .mvcp-scene-title{
+  color:rgba(225,255,248,.84)!important;
+  text-shadow:0 0 16px rgba(116,243,220,.32),0 0 28px rgba(136,188,255,.22)!important;
+}
+#mvCreativePlayground[data-landscape="aurora"] .mvcp-object.is-playing .obj-icon{
+  filter:drop-shadow(0 0 8px rgba(154,255,221,.6)) drop-shadow(0 0 18px rgba(114,203,255,.35))!important;
+}
+@keyframes mvcpAuroraGlassDrift{
+  0%{transform:translate3d(-.6%,0,0);opacity:.22}
+  50%{transform:translate3d(.4%,-.35%,0);opacity:.34}
+  100%{transform:translate3d(.7%,.25%,0);opacity:.25}
+}
+@media(prefers-reduced-motion:reduce){#mvCreativePlayground[data-landscape="aurora"] .mvcp-scene:before{animation:none!important}}
+</style>
+
 </body>
 </html>
